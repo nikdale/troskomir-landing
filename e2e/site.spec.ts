@@ -173,6 +173,79 @@ test('deletion handles rate limit, invalid code and success without a real accou
   expect(requests).toBe(4);
 });
 
+// A 429 carries the real wait (`retryAfterSeconds` in the body). Step 1 is limited per hour, so "wait a minute" was wrong; the page
+// now names the wait it is given and says "later" when it is given none.
+// Every answer here is synthetic: no request leaves the browser.
+const RATE_LIMIT = [
+  {locale: 'en/', seconds: 3540, want: 'Too many attempts. Please try again in 59 minutes.'},
+  {locale: 'en/', seconds: 1, want: 'Too many attempts. Please try again in 1 second.'},
+  {locale: 'en/', seconds: 7200, want: 'Too many attempts. Please try again in 2 hours.'},
+  {locale: '', seconds: 21, want: 'Превише покушаја. Покушајте поново за 21 секунду.'},
+  {locale: '', seconds: 300, want: 'Превише покушаја. Покушајте поново за 5 минута.'},
+  {locale: 'sr-Latn/', seconds: 3600, want: 'Previše pokušaja. Pokušajte ponovo za 60 minuta.'},
+  {locale: 'ru/', seconds: 60, want: 'Слишком много попыток. Попробуйте снова через 60 секунд.'},
+  {locale: 'ru/', seconds: 120, want: 'Слишком много попыток. Попробуйте снова через 2 минуты.'},
+  {locale: 'ru/', seconds: 21 * 60, want: 'Слишком много попыток. Попробуйте снова через 21 минуту.'},
+];
+for (const {locale, seconds, want} of RATE_LIMIT) {
+  test(`${locale || 'sr/'}delete-account: a 429 with retryAfterSeconds=${seconds} names the wait`, async ({page}) => {
+    await page.route('https://**/*', async route => {
+      if (!route.request().url().includes('/account-deletion/')) return route.abort();
+      await route.fulfill({
+        status: 429,
+        contentType: 'application/json',
+        body: JSON.stringify({statusCode: 429, code: 'TOO_MANY_REQUESTS', message: 'Synthetic test response', retryAfterSeconds: seconds}),
+      });
+    });
+    await page.goto(`/${locale}delete-account/`);
+    await page.locator('#da-email').fill('synthetic@example.invalid');
+    await page.locator('#da-send-btn').click();
+    await expect(page.getByRole('alert')).toHaveText(want);
+  });
+}
+
+test('deletion: a 429 without a usable wait says "later", on both steps', async ({page}) => {
+  const answers = [
+    {status: 200, body: '{}'},
+    {status: 429, body: 'not json'},
+    {status: 429, body: JSON.stringify({retryAfterSeconds: 'soon'})},
+  ];
+  let requests = 0;
+  await page.route('https://**/*', async route => {
+    if (!route.request().url().includes('/account-deletion/')) return route.abort();
+    const answer = answers[requests++];
+    await route.fulfill({status: answer.status, contentType: 'application/json', body: answer.body});
+  });
+  await page.goto('/en/delete-account/');
+  await page.locator('#da-email').fill('synthetic@example.invalid');
+  await page.locator('#da-send-btn').click();
+  await expect(page.locator('#da-code-form')).toBeVisible();
+  await page.locator('#da-code').fill('123456');
+  await page.locator('#da-password').fill('synthetic-password');
+  page.on('dialog', dialog => dialog.accept());
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await page.locator('#da-confirm-btn').click();
+    await expect(page.getByRole('alert')).toHaveText('Too many attempts. Please try again later.');
+    await expect(page.locator('#da-confirm-btn')).toBeEnabled();
+  }
+  expect(requests).toBe(3);
+});
+
+test('deletion: the step after a code request does not claim a code was sent', async ({page}) => {
+  await page.route('https://**/*', async route => {
+    if (!route.request().url().includes('/account-deletion/')) return route.abort();
+    await route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify({message: 'Synthetic test response'})});
+  });
+  await page.goto('/en/delete-account/');
+  await page.locator('#da-email').fill('synthetic@example.invalid');
+  await page.locator('#da-send-btn').click();
+  const form = page.locator('#da-code-form');
+  await expect(form).toBeVisible();
+  await expect(form).toContainText('If this address has an account, a six-digit code is on its way to: synthetic@example.invalid');
+  await expect(form).toContainText("today's limit of codes");
+  await expect(form).not.toContainText('We sent');
+});
+
 test('deletion tells a server error or no response apart from a wrong code', async ({page}) => {
   let requests = 0;
   await page.route('https://**/*', async route => {

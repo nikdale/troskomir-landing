@@ -111,10 +111,10 @@ export const translations = {
       "Трошкови, приходи, зајмови, штедња, буџети, валутни базени и лојалти картице раде потпуно офлајн. Све се чува на телефону и само се синхронизује кад се веза врати, било да је пао ваш интернет или мој кућни сервер. Дељено домаћинство и групна путовања су до тада само за преглед, јер измена мора да стигне и до друге стране.",
     "feat.devices.title": "Исти налог на више уређаја",
     "feat.devices.body":
-      "Пријавите се истим налогом на телефону и таблету. Измене се усклађују кад оба уређаја буду на мрежи. Ако се иста ставка измени на два места док сте офлајн, конфликт се покаже уместо да се подаци препишу. У подешавањима видите све активне сесије и можете било коју опозвати.",
+      "Пријавите се истим налогом на телефону и таблету. Измене се усклађују кад оба уређаја буду на мрежи. Ако се иста ставка измени на два места док сте офлајн, измена која последња стигне до сервера замењује другу без упозорења, па после проверите ту ставку. У подешавањима видите све активне сесије и можете било коју опозвати.",
     "feat.backup.title": "Резервне копије и извоз",
     "feat.backup.body":
-      "Извезите пуну JSON копију коју касније вратите, спајањем или заменом постојећих података, или TXT извештај и CSV за Excel. Ако укључите заштиту података, копија је шифрована истим кључем.",
+      "Извезите пуну JSON копију коју касније вратите, спајањем или заменом постојећих података, или TXT извештај и CSV за Excel. Извезена датотека није шифрована, ни када је заштита података укључена, па је чувајте на сигурном месту.",
     "feat.statements.title": "Увоз банковног извода",
     "feat.statements.body":
       "Учитајте PDF извод и Трошкомир упише трошкове и приходе одједном, уз проверу да се салдо слаже. Тренутно: Banca Intesa, OTP банка Србија и Yettel банка. Дупликати се препознају, па исто не уносите двапут.",
@@ -132,10 +132,10 @@ export const translations = {
 
     "feat.scan.title": "Скенирање фискалног рачуна",
     "feat.scan.body":
-      "Скенирајте QR код са фискалног рачуна камером телефона. Тренутно подржано: 🇷🇸 Србија (suf.purs.gov.rs), 🇧🇦 Република Српска (suf.poreskaupravars.org), 🇲🇪 Црна Гора (mapr.tax.gov.me) и 🇬🇷 Грчка (mydatapi.aade.gr). Апликација учитава податке директно са званичне пореске странице и уписује продавницу, износ и артикле. Грчки називи се, где је могуће, преводе или транслитерују. Ускоро и Македонија. Ако рачун скенирате изнутра апликације (дугме + у Трошковима), пре чувања добијате екран за преглед где бирате категорију, картицу, валутни базен и ознаке; скен покренут са виџета тај корак намерно прескаче ради брзине.",
+      "Скенирајте QR код са фискалног рачуна камером телефона. Тренутно подржано: 🇷🇸 Србија (suf.purs.gov.rs), 🇧🇦 Република Српска (suf.poreskaupravars.org), 🇲🇪 Црна Гора (mapr.tax.gov.me) и 🇬🇷 Грчка (mydatapi.aade.gr). Апликација шаље линк рачуна серверу Трошкомира, који преузима податке са званичне пореске странице, а продавница, износ и артикли се сами упишу. Грчки називи се, где је могуће, преводе или транслитерују. Ускоро и Македонија. Ако рачун скенирате изнутра апликације (дугме + у Трошковима), пре чувања добијате екран за преглед где бирате категорију, картицу, валутни базен и ознаке; скен покренут са виџета тај корак намерно прескаче ради брзине.",
     "feat.localAi.title": "Локална AI обрада рачуна",
     "feat.localAi.body":
-      "Снимите или изаберите слику рачуна. Српски фискални рачуни имају законом прописан, фиксан распоред, па апликација чита продавца, износ и време директно са одштампаних ознака — поуздано, чак и када се на истом рачуну мешају ћирилица и латиница. Апликација чак исправља и сопствене грешке: контролни број рачуна је одштампан двапут, па нејасна цифра у једном делу бива исправљена на основу другог. Један од три опциона локална језичка модела (од 135 MB до 1,6 GB, бирате у Подешавањима) ради у потпуности на вашем уређају и укључује се само за оно што фиксна правила не могу — предлагање ознаке (тага). Сваки податак прегледате пре чувања.",
+      "Снимите или изаберите слику рачуна. Српски фискални рачуни имају законом прописан, фиксан распоред, па апликација чита продавца, износ и време директно са одштампаних ознака — поуздано, чак и када се на истом рачуну мешају ћирилица и латиница. Апликација чак исправља и сопствене грешке: контролни број рачуна је одштампан двапут, па нејасна цифра у једном делу бива исправљена на основу другог. Опциони локални модел, који бирате у Подешавањима, ради у потпуности на вашем уређају. Верзија апликације 1.4.43 нуди три текстуална модела (око 135 MB, 547 MB и 1,6 GB) који се укључују само тамо где фиксна правила не могу: за предлагање ознаке (тага) и, код два већа модела, за превођење назива грчких продаваца. Од верзије 1.4.47 постоји и четврти, визуелни модел (око 2,6 GB, Android 11 или новији и iPhone), који сам чита фотографију рачуна, такође на телефону. Сваки податак прегледате пре чувања.",
 
     "feat.expenses.title": "Једнократни и редовни трошкови",
     "feat.expenses.body":
@@ -222,14 +222,14 @@ export const translations = {
 
     "privacy.title": "Приватност",
     "privacy.body":
-      "Трошкомир је систем заснован на серверу — све што унесете чува се на серверу који сам лично покрећем код куће, а не само на телефону. Подразумевано, ти подаци се чувају у читљивом облику, што је сасвим у реду за већину корисника. Ако желите јачу заштиту, укључите шифровање с краја на крај у подешавањима апликације — тада ни ја не могу да прочитам ваше описе трошкова или рачуне. Шифровање је опционо и подразумевано искључено. Искрено: не читам ваше податке и не занима ме шта купујете ни од кога... мада ценовник кирија у Београду не би ни мало зашкодио. Не продајем их и не дајем их никоме за оглашавање; неколико услуга без којих апликација не ради (извештаји о падовима, push обавештења, приближна локација пријаве, рачуни са пореских портала) добија само свој део, а политика приватности наводи сваку.",
+      "Трошкомир је систем заснован на серверу — све што унесете чува се на серверу који сам лично покрећем код куће, а не само на телефону. Подразумевано, ти подаци се чувају у читљивом облику, што је сасвим у реду за већину корисника. Ако желите јачу заштиту, укључите шифровање с краја на крај у подешавањима апликације — тада ни ја не могу да прочитам ваше описе трошкова и белешке. Изузетак су рачуни скенирани преко QR кода: сервер их преузима и чита, и чува их у кешу 24 сата. Шифровање је опционо и подразумевано искључено. Искрено: не читам ваше податке и не занима ме шта купујете ни од кога... мада ценовник кирија у Београду не би ни мало зашкодио. Не продајем их и не дајем их никоме за оглашавање; услуге без којих апликација не ради (извештаји о падовима, push обавештења, приближна локација пријаве, рачуни са пореских портала, курсеви валута, слање е-поште, хостинг сајта) добијају само свој део, а политика приватности их описује.",
     "privacy.localAi.title": "Рачуни и локални AI",
     "privacy.localAi.body":
-      "Обрада слике рачуна остаје на вашем телефону: ML Kit издваја текст, а изабрани локални модел (један од три опциона) локално предлаже продавницу, износ, датум, валуту, начин плаћања, категорију и ознаке. Датотека долази са Hugging Face-а, а на уређају се чува само један модел одједном; рачун и OCR текст никада се не шаљу cloud AI сервису. Трошак се шаље Трошкомиру тек када га прегледате и сачувате.",
+      "Обрада слике рачуна остаје на вашем телефону: ML Kit издваја текст, а изабрани опциони локални модел на телефону предлаже продавницу, износ, датум, валуту, начин плаћања, категорију и ознаке. Верзија апликације 1.4.43 нуди три текстуална модела; од верзије 1.4.47 постоји и визуелни модел који сам чита фотографију. Датотека модела долази са Hugging Face-а, а на уређају се чува само један модел одједном; рачун и OCR текст никада се не шаљу cloud AI сервису. Фотографија никада не напушта телефон, али пре чувања апликација шаље серверу Трошкомира назив продавца и, зависно од верзије апликације, број или линк рачуна, да би предложила ознаке на основу ваших ранијих трошкова и препознала дупликате. Сам трошак се чува тек када га прегледате и сачувате.",
 
     "privacy.whoSees.title": "Ко може да види моје податке?",
     "privacy.whoSees.body":
-      "Подразумевано, технички да — сервер чува оно што унесете у читљивом облику, а износи и датуми су му увек потребни да би израчунао буџете и укупне суме. У пракси их не читам и не анализирам. Ако желите техничку, а не само обећану гаранцију, укључите шифровање с краја на крај у подешавањима: тада описи, белешке и детаљи рачуна постају нечитљиви за сервер — па ни за мене. Које спољне услуге добијају део ваших података, и који део, наведено је у политици приватности.",
+      "Подразумевано, технички да — сервер чува оно што унесете у читљивом облику, а износи и датуми су му увек потребни да би израчунао буџете и укупне суме. У пракси их не читам и не анализирам. Ако желите техничку, а не само обећану гаранцију, укључите шифровање с краја на крај у подешавањима: тада описи, белешке и детаљи рачуна постају нечитљиви за сервер — па ни за мене. Два изузетка: рачуни скенирани преко QR кода, које сервер преузима и чита, и назив продавца и број или линк рачуна које апликација шаље док скенирате рачун. Које спољне услуге добијају део ваших података, и који део, описано је у политици приватности.",
     "privacy.notDoes.title": "Шта Трошкомир не ради",
     "privacy.notDoes.item1":
       "Не приказује огласе нити користи рекламне SDK-ове.",
@@ -237,7 +237,7 @@ export const translations = {
     "privacy.notDoes.item3":
       "Не шаље слике рачуна нити OCR текст cloud AI сервису.",
     "privacy.notDoes.item4":
-      "Не дели ваше податке ван услуга без којих не може да ради. Свака од њих, и тачно шта добија, наведена је у политици приватности.",
+      "Не дели ваше податке ван услуга без којих не може да ради. Политика приватности их описује, као и шта која од њих добија.",
 
     "about.heading": "О аутору",
     "about.name": "Никола Дашић",
@@ -270,7 +270,9 @@ export const translations = {
     "deleteAccount.emailPlaceholder": "vasa@adresa.com",
     "deleteAccount.sendCodeButton": "Пошаљи код за потврду",
     "deleteAccount.sending": "Слање...",
-    "deleteAccount.codeSentIntro": "Послали смо шестоцифрени код на:",
+    "deleteAccount.codeSentIntro": "Ако за ову адресу постоји налог, шестоцифрени код стиже на:",
+    "deleteAccount.codeSentHint":
+      "Код се не шаље ако адреса нема налог или ако је за њу достигнуто данашње ограничење броја кодова. Ако ништа не стигне за неколико минута, проверите фасциклу за нежељену пошту (спам) или покушајте поново касније.",
     "deleteAccount.codeLabel": "Код за потврду",
     "deleteAccount.passwordLabel": "Лозинка налога",
     "deleteAccount.warning":
@@ -286,7 +288,12 @@ export const translations = {
     "deleteAccount.errorGeneric":
       "Дошло је до грешке. Покушајте поново за неколико тренутака.",
     "deleteAccount.errorRateLimited":
-      "Превише покушаја. Сачекајте минут па покушајте поново.",
+      "Превише покушаја. Покушајте поново касније.",
+    "deleteAccount.errorRateLimitedWait":
+      "Превише покушаја. Покушајте поново за {wait}.",
+    "deleteAccount.waitSeconds": "секунду|секунде|секунди",
+    "deleteAccount.waitMinutes": "минут|минута|минута",
+    "deleteAccount.waitHours": "сат|сата|сати",
     "deleteAccount.errorInvalidCodeOrPassword":
       "Код или лозинка нису тачни, или је код истекао. Проверите обоје или затражите нови код.",
   },
@@ -388,10 +395,10 @@ export const translations = {
       "Troškovi, prihodi, zajmovi, štednja, budžeti, valutni bazeni i lojalti kartice rade potpuno oflajn. Sve se čuva na telefonu i samo se sinhronizuje kad se veza vrati, bilo da je pao vaš internet ili moj kućni server. Deljeno domaćinstvo i grupna putovanja su do tada samo za pregled, jer izmena mora da stigne i do druge strane.",
     "feat.devices.title": "Isti nalog na više uređaja",
     "feat.devices.body":
-      "Prijavite se istim nalogom na telefonu i tabletu. Izmene se usklađuju kad oba uređaja budu na mreži. Ako se ista stavka izmeni na dva mesta dok ste oflajn, konflikt se pokaže umesto da se podaci prepišu. U podešavanjima vidite sve aktivne sesije i možete bilo koju opozvati.",
+      "Prijavite se istim nalogom na telefonu i tabletu. Izmene se usklađuju kad oba uređaja budu na mreži. Ako se ista stavka izmeni na dva mesta dok ste oflajn, izmena koja poslednja stigne do servera zamenjuje drugu bez upozorenja, pa posle proverite tu stavku. U podešavanjima vidite sve aktivne sesije i možete bilo koju opozvati.",
     "feat.backup.title": "Rezervne kopije i izvoz",
     "feat.backup.body":
-      "Izvezite punu JSON kopiju koju kasnije vratite, spajanjem ili zamenom postojećih podataka, ili TXT izveštaj i CSV za Excel. Ako uključite zaštitu podataka, kopija je šifrovana istim ključem.",
+      "Izvezite punu JSON kopiju koju kasnije vratite, spajanjem ili zamenom postojećih podataka, ili TXT izveštaj i CSV za Excel. Izvezena datoteka nije šifrovana, ni kada je zaštita podataka uključena, pa je čuvajte na sigurnom mestu.",
     "feat.statements.title": "Uvoz bankovnog izvoda",
     "feat.statements.body":
       "Učitajte PDF izvod i Troskomir upiše troškove i prihode odjednom, uz proveru da se saldo slaže. Trenutno: Banca Intesa, OTP banka Srbija i Yettel banka. Duplikati se prepoznaju, pa isto ne unosite dvaput.",
@@ -409,10 +416,10 @@ export const translations = {
 
     "feat.scan.title": "Skeniranje fiskalnog računa",
     "feat.scan.body":
-      "Skenirajte QR kod sa fiskalnog računa kamerom telefona. Trenutno podržano: 🇷🇸 Srbija (suf.purs.gov.rs), 🇧🇦 Republika Srpska (suf.poreskaupravars.org), 🇲🇪 Crna Gora (mapr.tax.gov.me) i 🇬🇷 Grčka (mydatapi.aade.gr). Aplikacija učitava podatke direktno sa zvanične poreske stranice i upisuje prodavnicu, iznos i artikle. Grčki nazivi se, gde je moguće, prevode ili transliteruju. Uskoro i Makedonija. Ako račun skenirate iznutra aplikacije (dugme + u Troškovima), pre čuvanja dobijate ekran za pregled gde birate kategoriju, karticu, valutni bazen i oznake; sken pokrenut sa vidžeta taj korak namerno preskače radi brzine.",
+      "Skenirajte QR kod sa fiskalnog računa kamerom telefona. Trenutno podržano: 🇷🇸 Srbija (suf.purs.gov.rs), 🇧🇦 Republika Srpska (suf.poreskaupravars.org), 🇲🇪 Crna Gora (mapr.tax.gov.me) i 🇬🇷 Grčka (mydatapi.aade.gr). Aplikacija šalje link računa serveru Troškomira, koji preuzima podatke sa zvanične poreske stranice, a prodavnica, iznos i artikli se sami upišu. Grčki nazivi se, gde je moguće, prevode ili transliteruju. Uskoro i Makedonija. Ako račun skenirate iznutra aplikacije (dugme + u Troškovima), pre čuvanja dobijate ekran za pregled gde birate kategoriju, karticu, valutni bazen i oznake; sken pokrenut sa vidžeta taj korak namerno preskače radi brzine.",
     "feat.localAi.title": "Lokalna AI obrada računa",
     "feat.localAi.body":
-      "Snimite ili izaberite sliku računa. Srpski fiskalni računi imaju zakonom propisan, fiksan raspored, pa aplikacija čita prodavca, iznos i vreme direktno sa odštampanih oznaka — pouzdano, čak i kada se na istom računu mešaju ćirilica i latinica. Aplikacija čak ispravlja i sopstvene greške: kontrolni broj računa je odštampan dvaput, pa nejasna cifra u jednom delu biva ispravljena na osnovu drugog. Jedan od tri opciona lokalna jezička modela (od 135 MB do 1,6 GB, birate u Podešavanjima) radi u potpunosti na vašem uređaju i uključuje se samo za ono što fiksna pravila ne mogu — predlaganje oznake (taga). Svaki podatak pregledate pre čuvanja.",
+      "Snimite ili izaberite sliku računa. Srpski fiskalni računi imaju zakonom propisan, fiksan raspored, pa aplikacija čita prodavca, iznos i vreme direktno sa odštampanih oznaka — pouzdano, čak i kada se na istom računu mešaju ćirilica i latinica. Aplikacija čak ispravlja i sopstvene greške: kontrolni broj računa je odštampan dvaput, pa nejasna cifra u jednom delu biva ispravljena na osnovu drugog. Opcioni lokalni model, koji birate u Podešavanjima, radi u potpunosti na vašem uređaju. Verzija aplikacije 1.4.43 nudi tri tekstualna modela (oko 135 MB, 547 MB i 1,6 GB) koji se uključuju samo tamo gde fiksna pravila ne mogu: za predlaganje oznake (taga) i, kod dva veća modela, za prevođenje naziva grčkih prodavaca. Od verzije 1.4.47 postoji i četvrti, vizuelni model (oko 2,6 GB, Android 11 ili noviji i iPhone), koji sam čita fotografiju računa, takođe na telefonu. Svaki podatak pregledate pre čuvanja.",
 
     "feat.expenses.title": "Jednokratni i redovni troškovi",
     "feat.expenses.body":
@@ -499,14 +506,14 @@ export const translations = {
 
     "privacy.title": "Privatnost",
     "privacy.body":
-      "Troškomir je sistem zasnovan na serveru — sve što unesete čuva se na serveru koji sam lično pokrećem kod kuće, a ne samo na telefonu. Podrazumevano, ti podaci se čuvaju u čitljivom obliku, što je sasvim u redu za većinu korisnika. Ako želite jaču zaštitu, uključite šifrovanje s kraja na kraj u podešavanjima aplikacije — tada ni ja ne mogu da pročitam vaše opise troškova ili račune. Šifrovanje je opciono i podrazumevano isključeno. Iskreno: ne čitam vaše podatke i ne zanima me šta kupujete ni od koga... mada cenovnik kirija u Beogradu ne bi ni malo zaškodio. Ne prodajem ih i ne dajem ih nikome za oglašavanje; nekoliko usluga bez kojih aplikacija ne radi (izveštaji o padovima, push obaveštenja, približna lokacija prijave, računi sa poreskih portala) dobija samo svoj deo, a politika privatnosti navodi svaku.",
+      "Troškomir je sistem zasnovan na serveru — sve što unesete čuva se na serveru koji sam lično pokrećem kod kuće, a ne samo na telefonu. Podrazumevano, ti podaci se čuvaju u čitljivom obliku, što je sasvim u redu za većinu korisnika. Ako želite jaču zaštitu, uključite šifrovanje s kraja na kraj u podešavanjima aplikacije — tada ni ja ne mogu da pročitam vaše opise troškova i beleške. Izuzetak su računi skenirani preko QR koda: server ih preuzima i čita, i čuva ih u kešu 24 sata. Šifrovanje je opciono i podrazumevano isključeno. Iskreno: ne čitam vaše podatke i ne zanima me šta kupujete ni od koga... mada cenovnik kirija u Beogradu ne bi ni malo zaškodio. Ne prodajem ih i ne dajem ih nikome za oglašavanje; usluge bez kojih aplikacija ne radi (izveštaji o padovima, push obaveštenja, približna lokacija prijave, računi sa poreskih portala, kursevi valuta, slanje e-pošte, hosting sajta) dobijaju samo svoj deo, a politika privatnosti ih opisuje.",
     "privacy.localAi.title": "Računi i lokalni AI",
     "privacy.localAi.body":
-      "Obrada slike računa ostaje na vašem telefonu: ML Kit izdvaja tekst, a izabrani lokalni model (jedan od tri opciona) lokalno predlaže prodavnicu, iznos, datum, valutu, način plaćanja, kategoriju i oznake. Datoteka dolazi sa Hugging Face-a, a na uređaju se čuva samo jedan model odjednom; račun i OCR tekst nikada se ne šalju cloud AI servisu. Trošak se šalje Troskomiru tek kada ga pregledate i sačuvate.",
+      "Obrada slike računa ostaje na vašem telefonu: ML Kit izdvaja tekst, a izabrani opcioni lokalni model na telefonu predlaže prodavnicu, iznos, datum, valutu, način plaćanja, kategoriju i oznake. Verzija aplikacije 1.4.43 nudi tri tekstualna modela; od verzije 1.4.47 postoji i vizuelni model koji sam čita fotografiju. Datoteka modela dolazi sa Hugging Face-a, a na uređaju se čuva samo jedan model odjednom; račun i OCR tekst nikada se ne šalju cloud AI servisu. Fotografija nikada ne napušta telefon, ali pre čuvanja aplikacija šalje serveru Troškomira naziv prodavca i, zavisno od verzije aplikacije, broj ili link računa, da bi predložila oznake na osnovu vaših ranijih troškova i prepoznala duplikate. Sam trošak se čuva tek kada ga pregledate i sačuvate.",
 
     "privacy.whoSees.title": "Ko može da vidi moje podatke?",
     "privacy.whoSees.body":
-      "Podrazumevano, tehnički da — server čuva ono što unesete u čitljivom obliku, a iznosi i datumi su mu uvek potrebni da bi izračunao budžete i ukupne sume. U praksi ih ne čitam i ne analiziram. Ako želite tehničku, a ne samo obećanu garanciju, uključite šifrovanje s kraja na kraj u podešavanjima: tada opisi, beleške i detalji računa postaju nečitljivi za server — pa ni za mene. Koje spoljne usluge dobijaju deo vaših podataka, i koji deo, navedeno je u politici privatnosti.",
+      "Podrazumevano, tehnički da — server čuva ono što unesete u čitljivom obliku, a iznosi i datumi su mu uvek potrebni da bi izračunao budžete i ukupne sume. U praksi ih ne čitam i ne analiziram. Ako želite tehničku, a ne samo obećanu garanciju, uključite šifrovanje s kraja na kraj u podešavanjima: tada opisi, beleške i detalji računa postaju nečitljivi za server — pa ni za mene. Dva izuzetka: računi skenirani preko QR koda, koje server preuzima i čita, i naziv prodavca i broj ili link računa koje aplikacija šalje dok skenirate račun. Koje spoljne usluge dobijaju deo vaših podataka, i koji deo, opisano je u politici privatnosti.",
     "privacy.notDoes.title": "Šta Troskomir ne radi",
     "privacy.notDoes.item1":
       "Ne prikazuje oglase niti koristi reklamne SDK-ove.",
@@ -514,7 +521,7 @@ export const translations = {
     "privacy.notDoes.item3":
       "Ne šalje slike računa niti OCR tekst cloud AI servisu.",
     "privacy.notDoes.item4":
-      "Ne deli vaše podatke van usluga bez kojih ne može da radi. Svaka od njih, i tačno šta dobija, navedena je u politici privatnosti.",
+      "Ne deli vaše podatke van usluga bez kojih ne može da radi. Politika privatnosti ih opisuje, kao i šta koja od njih dobija.",
 
     "about.heading": "O autoru",
     "about.name": "Nikola Dašić",
@@ -547,7 +554,9 @@ export const translations = {
     "deleteAccount.emailPlaceholder": "vasa@adresa.com",
     "deleteAccount.sendCodeButton": "Pošalji kod za potvrdu",
     "deleteAccount.sending": "Slanje...",
-    "deleteAccount.codeSentIntro": "Poslali smo šestocifreni kod na:",
+    "deleteAccount.codeSentIntro": "Ako za ovu adresu postoji nalog, šestocifreni kod stiže na:",
+    "deleteAccount.codeSentHint":
+      "Kod se ne šalje ako adresa nema nalog ili ako je za nju dostignuto današnje ograničenje broja kodova. Ako ništa ne stigne za nekoliko minuta, proverite fasciklu za neželjenu poštu (spam) ili pokušajte ponovo kasnije.",
     "deleteAccount.codeLabel": "Kod za potvrdu",
     "deleteAccount.passwordLabel": "Lozinka naloga",
     "deleteAccount.warning":
@@ -563,7 +572,12 @@ export const translations = {
     "deleteAccount.errorGeneric":
       "Došlo je do greške. Pokušajte ponovo za nekoliko trenutaka.",
     "deleteAccount.errorRateLimited":
-      "Previše pokušaja. Sačekajte minut pa pokušajte ponovo.",
+      "Previše pokušaja. Pokušajte ponovo kasnije.",
+    "deleteAccount.errorRateLimitedWait":
+      "Previše pokušaja. Pokušajte ponovo za {wait}.",
+    "deleteAccount.waitSeconds": "sekundu|sekunde|sekundi",
+    "deleteAccount.waitMinutes": "minut|minuta|minuta",
+    "deleteAccount.waitHours": "sat|sata|sati",
     "deleteAccount.errorInvalidCodeOrPassword":
       "Kod ili lozinka nisu tačni, ili je kod istekao. Proverite oboje ili zatražite novi kod.",
   },
@@ -664,10 +678,10 @@ export const translations = {
       "Expenses, incomes, loans, savings, budgets, currency pools and loyalty cards all work fully offline. Everything is saved on your phone and syncs when the connection comes back, whether that's your internet or my home server. Shared household and group trips stay view-only until then, because an edit has to reach the other person too.",
     "feat.devices.title": "Same account on several devices",
     "feat.devices.body":
-      "Sign in with the same account on your phone and tablet. Changes catch up once both devices are online. If the same record is edited in two places while offline, the conflict is shown instead of silently overwriting. Settings lists every active session so you can revoke any of them.",
+      "Sign in with the same account on your phone and tablet. Changes catch up once both devices are online. If the same record is edited in two places while offline, the change that reaches the server last replaces the other one without a warning, so check the record afterwards. Settings lists every active session so you can revoke any of them.",
     "feat.backup.title": "Backups and export",
     "feat.backup.body":
-      "Export a full JSON copy you can restore later, merging or replacing what you have, or a TXT report and a CSV for Excel. Turn on data protection and the backup is encrypted with the same key.",
+      "Export a full JSON copy you can restore later, merging or replacing what you have, or a TXT report and a CSV for Excel. The exported file is not encrypted, even with data protection on, so keep it somewhere safe.",
     "feat.statements.title": "Bank statement import",
     "feat.statements.body":
       "Load a PDF statement and Troskomir books the expenses and incomes in one go, checking that the running balance adds up. Currently: Banca Intesa, OTP banka Srbija and Yettel banka. Duplicates are detected, so you don't enter the same row twice.",
@@ -685,10 +699,10 @@ export const translations = {
 
     "feat.scan.title": "Fiscal receipt scanning",
     "feat.scan.body":
-      "Scan the QR code on a fiscal receipt with your phone's camera. Currently supported: 🇷🇸 Serbia (suf.purs.gov.rs), 🇧🇦 Republic of Srpska (suf.poreskaupravars.org), 🇲🇪 Montenegro (mapr.tax.gov.me) and 🇬🇷 Greece (mydatapi.aade.gr). The app pulls the data straight from the official tax portal and fills in the store, amount and items. Greek merchant names are translated or transliterated where possible. North Macedonia coming soon. Scan a receipt from inside the app instead (the + button in Expenses) and you get a review screen first, where you pick a category, card, currency pool and tags before saving; a widget-triggered scan skips that step on purpose, for speed.",
+      "Scan the QR code on a fiscal receipt with your phone's camera. Currently supported: 🇷🇸 Serbia (suf.purs.gov.rs), 🇧🇦 Republic of Srpska (suf.poreskaupravars.org), 🇲🇪 Montenegro (mapr.tax.gov.me) and 🇬🇷 Greece (mydatapi.aade.gr). The app sends the receipt's link to the Troskomir server, which fetches the data from the official tax portal, and the store, amount and items are filled in for you. Greek merchant names are translated or transliterated where possible. North Macedonia coming soon. Scan a receipt from inside the app instead (the + button in Expenses) and you get a review screen first, where you pick a category, card, currency pool and tags before saving; a widget-triggered scan skips that step on purpose, for speed.",
     "feat.localAi.title": "On-device receipt AI",
     "feat.localAi.body":
-      "Take or choose a receipt photo. Serbian fiscal receipts follow a fixed legal layout, so the app reads the merchant, total and timestamp straight off their printed labels — reliably, even when Cyrillic and Latin letters appear on the same slip. It even catches its own mistakes: the receipt's control number is printed twice, so a smudged digit in one copy is corrected from the other. One of three optional local language models (135 MB to 1.6 GB, your choice in Settings) runs fully on your device and only steps in for the one thing fixed rules can't do — suggesting a tag. You review every field before saving.",
+      "Take or choose a receipt photo. Serbian fiscal receipts follow a fixed legal layout, so the app reads the merchant, total and timestamp straight off their printed labels — reliably, even when Cyrillic and Latin letters appear on the same slip. It even catches its own mistakes: the receipt's control number is printed twice, so a smudged digit in one copy is corrected from the other. An optional local model, your choice in Settings, runs fully on your device. App version 1.4.43 offers three text models (about 135 MB, 547 MB and 1.6 GB) that only step in where fixed rules can't: suggesting a tag and, with the two larger models, translating Greek merchant names. From version 1.4.47 there is also a fourth, a vision model (about 2.6 GB, Android 11 or newer and iPhone) that reads the receipt photo itself, still on the phone. You review every field before saving.",
 
     "feat.expenses.title": "One-time & recurring expenses",
     "feat.expenses.body":
@@ -775,21 +789,21 @@ export const translations = {
 
     "privacy.title": "Privacy",
     "privacy.body":
-      "Troškomir is a server-based app — everything you enter is stored on a server I run myself at home, not just on your phone. By default, that data is stored in plain, readable form, which is fine for most people. If you want stronger protection, turn on end-to-end encryption in the app settings — then not even I can read your expense descriptions or receipts. Encryption is optional and off by default. Honest disclaimer: I don't read your data and I don't care what you buy or from whom... though real Belgrade rent prices would be fun to know. I don't sell it and don't hand it to anyone for advertising; the few services the app needs in order to work (crash reports, push notifications, an approximate sign-in location, receipts from tax portals) get only their part, and the privacy policy lists every one.",
+      "Troškomir is a server-based app — everything you enter is stored on a server I run myself at home, not just on your phone. By default, that data is stored in plain, readable form, which is fine for most people. If you want stronger protection, turn on end-to-end encryption in the app settings — then not even I can read your expense descriptions and notes. Receipts scanned from a QR code are the exception: the server fetches and reads them, and keeps them in a cache for 24 hours. Encryption is optional and off by default. Honest disclaimer: I don't read your data and I don't care what you buy or from whom... though real Belgrade rent prices would be fun to know. I don't sell it and don't hand it to anyone for advertising; the services the app needs in order to work (crash reports, push notifications, an approximate sign-in location, receipts from tax portals, exchange rates, e-mail delivery, website hosting) get only their part, and the privacy policy describes them.",
     "privacy.localAi.title": "Receipts and local AI",
     "privacy.localAi.body":
-      "Receipt image processing stays on your phone: ML Kit extracts the text, and whichever of three optional local models you've chosen locally suggests the seller, amount, date, currency, payment method, category, and tags. Its file comes from Hugging Face, and only one model is kept on the device at a time; the receipt and OCR text are never sent to a cloud AI service. The expense reaches Troskomir only after you review and save it.",
+      "Receipt image processing stays on your phone: ML Kit extracts the text, and the optional local model you've chosen suggests the seller, amount, date, currency, payment method, category, and tags on the phone. App version 1.4.43 offers three text models; from version 1.4.47 there is also a vision model that reads the photo itself. The model file comes from Hugging Face, and only one model is kept on the device at a time; the receipt and OCR text are never sent to a cloud AI service. The photo never leaves the phone, but before you save, the app sends the merchant name and, depending on the app version, the receipt number or link to the Troskomir server, to suggest tags from your earlier expenses and to catch duplicates. The expense itself is stored only after you review and save it.",
 
     "privacy.whoSees.title": "Who can see my data?",
     "privacy.whoSees.body":
-      "By default, technically yes — the server stores what you enter in readable form, and it always needs amounts and dates to calculate budgets and totals. In practice I don't read it and don't analyze it. If you want a technical guarantee rather than a promise, turn on end-to-end encryption in Settings: then descriptions, notes and receipt details become unreadable to the server — and to me. Which outside services receive a piece of your data, and which piece, is listed in the privacy policy.",
+      "By default, technically yes — the server stores what you enter in readable form, and it always needs amounts and dates to calculate budgets and totals. In practice I don't read it and don't analyze it. If you want a technical guarantee rather than a promise, turn on end-to-end encryption in Settings: then descriptions, notes and receipt details become unreadable to the server — and to me. Two exceptions: receipts scanned from a QR code, which the server fetches and reads, and the merchant name and receipt number or link that the app sends while you scan a receipt. Which outside services receive a piece of your data, and which piece, is described in the privacy policy.",
     "privacy.notDoes.title": "What Troskomir does not do",
     "privacy.notDoes.item1": "Show ads or use advertising SDKs.",
     "privacy.notDoes.item2": "Sell your financial data to anyone.",
     "privacy.notDoes.item3":
       "Send receipt images or OCR text to a cloud AI service.",
     "privacy.notDoes.item4":
-      "Share your data beyond the services it needs to work. Each of them, and exactly what it receives, is listed in the privacy policy.",
+      "Share your data beyond the services it needs to work. The privacy policy describes them and what each one receives.",
 
     "about.heading": "About the author",
     "about.name": "Nikola Dašić",
@@ -822,7 +836,9 @@ export const translations = {
     "deleteAccount.emailPlaceholder": "you@example.com",
     "deleteAccount.sendCodeButton": "Send confirmation code",
     "deleteAccount.sending": "Sending...",
-    "deleteAccount.codeSentIntro": "We sent a six-digit code to:",
+    "deleteAccount.codeSentIntro": "If this address has an account, a six-digit code is on its way to:",
+    "deleteAccount.codeSentHint":
+      "No code is sent if the address has no account or if today's limit of codes for it has been reached. If nothing arrives within a few minutes, check your spam folder or try again later.",
     "deleteAccount.codeLabel": "Confirmation code",
     "deleteAccount.passwordLabel": "Account password",
     "deleteAccount.warning":
@@ -838,7 +854,12 @@ export const translations = {
     "deleteAccount.errorGeneric":
       "Something went wrong. Please try again in a moment.",
     "deleteAccount.errorRateLimited":
-      "Too many attempts. Please wait a minute and try again.",
+      "Too many attempts. Please try again later.",
+    "deleteAccount.errorRateLimitedWait":
+      "Too many attempts. Please try again in {wait}.",
+    "deleteAccount.waitSeconds": "second|seconds|seconds",
+    "deleteAccount.waitMinutes": "minute|minutes|minutes",
+    "deleteAccount.waitHours": "hour|hours|hours",
     "deleteAccount.errorInvalidCodeOrPassword":
       "The code or the password is incorrect, or the code has expired. Check both, or request a new code.",
   },
@@ -940,10 +961,10 @@ export const translations = {
       "Расходы, доходы, займы, накопления, бюджеты, валютные пулы и карты лояльности полностью работают офлайн. Всё сохраняется на телефоне и синхронизируется, когда связь возвращается, будь то ваш интернет или мой домашний сервер. Общее домохозяйство и групповые поездки до тех пор доступны только для просмотра, потому что изменение должно дойти и до другой стороны.",
     "feat.devices.title": "Один аккаунт на нескольких устройствах",
     "feat.devices.body":
-      "Войдите с тем же аккаунтом на телефоне и планшете. Изменения подтягиваются, когда оба устройства снова в сети. Если одна и та же запись изменена в двух местах офлайн, конфликт показывается, а не перезаписывается молча. В настройках видны все активные сессии, любую можно отозвать.",
+      "Войдите с тем же аккаунтом на телефоне и планшете. Изменения подтягиваются, когда оба устройства снова в сети. Если одна и та же запись изменена в двух местах офлайн, изменение, которое последним дойдёт до сервера, без предупреждения заменит другое, поэтому потом проверьте запись. В настройках видны все активные сессии, любую можно отозвать.",
     "feat.backup.title": "Резервные копии и экспорт",
     "feat.backup.body":
-      "Экспортируйте полную JSON-копию, которую потом восстановите, с объединением или заменой текущих данных, либо TXT-отчёт и CSV для Excel. Если включить защиту данных, копия шифруется тем же ключом.",
+      "Экспортируйте полную JSON-копию, которую потом восстановите, с объединением или заменой текущих данных, либо TXT-отчёт и CSV для Excel. Экспортированный файл не шифруется, даже при включённой защите данных, поэтому храните его в надёжном месте.",
     "feat.statements.title": "Импорт банковской выписки",
     "feat.statements.body":
       "Загрузите PDF-выписку, и Трошкомир внесёт расходы и доходы сразу, проверив, что сальдо сходится. Сейчас: Banca Intesa, OTP banka Srbija и Yettel banka. Дубликаты распознаются, так что одну и ту же строку вы не внесёте дважды.",
@@ -961,10 +982,10 @@ export const translations = {
 
     "feat.scan.title": "Сканирование фискального чека",
     "feat.scan.body":
-      "Отсканируйте QR-код на фискальном чеке камерой телефона. Сейчас поддерживаются: 🇷🇸 Сербия (suf.purs.gov.rs), 🇧🇦 Республика Сербская (suf.poreskaupravars.org), 🇲🇪 Черногория (mapr.tax.gov.me) и 🇬🇷 Греция (mydatapi.aade.gr). Приложение получает данные напрямую с официального налогового портала и само заполняет магазин, сумму и товары. Греческие названия по возможности переводятся или транслитерируются. Скоро: Северная Македония. Если сканировать чек изнутри приложения (кнопка + в Расходах), перед сохранением появится экран проверки, где вы выбираете категорию, карту, валютный пул и теги; сканирование через виджет намеренно пропускает этот шаг ради скорости.",
+      "Отсканируйте QR-код на фискальном чеке камерой телефона. Сейчас поддерживаются: 🇷🇸 Сербия (suf.purs.gov.rs), 🇧🇦 Республика Сербская (suf.poreskaupravars.org), 🇲🇪 Черногория (mapr.tax.gov.me) и 🇬🇷 Греция (mydatapi.aade.gr). Приложение отправляет ссылку на чек на сервер Трошкомира, который получает данные с официального налогового портала, и магазин, сумма и товары заполняются сами. Греческие названия по возможности переводятся или транслитерируются. Скоро: Северная Македония. Если сканировать чек изнутри приложения (кнопка + в Расходах), перед сохранением появится экран проверки, где вы выбираете категорию, карту, валютный пул и теги; сканирование через виджет намеренно пропускает этот шаг ради скорости.",
     "feat.localAi.title": "Локальный ИИ для чеков",
     "feat.localAi.body":
-      "Сфотографируйте чек или выберите изображение. Сербские фискальные чеки имеют строго фиксированный, установленный законом формат, поэтому приложение считывает продавца, сумму и время прямо с напечатанных подписей полей — надёжно, даже если на одном чеке смешаны кириллица и латиница. Оно даже исправляет собственные ошибки: контрольный номер чека печатается дважды, поэтому нечёткая цифра в одной части исправляется по другой. Одна из трёх опциональных локальных языковых моделей (от 135 МБ до 1,6 ГБ, выбор в Настройках) работает полностью на вашем устройстве и подключается только там, где фиксированные правила бессильны — для подсказки тега. Каждое поле вы проверяете перед сохранением.",
+      "Сфотографируйте чек или выберите изображение. Сербские фискальные чеки имеют строго фиксированный, установленный законом формат, поэтому приложение считывает продавца, сумму и время прямо с напечатанных подписей полей — надёжно, даже если на одном чеке смешаны кириллица и латиница. Оно даже исправляет собственные ошибки: контрольный номер чека печатается дважды, поэтому нечёткая цифра в одной части исправляется по другой. Опциональная локальная модель, которую вы выбираете в Настройках, работает полностью на вашем устройстве. Версия приложения 1.4.43 предлагает три текстовые модели (около 135 МБ, 547 МБ и 1,6 ГБ), которые подключаются только там, где фиксированные правила бессильны: для подсказки тега и, у двух более крупных моделей, для перевода греческих названий продавцов. Начиная с версии 1.4.47 есть и четвёртая — визуальная модель (около 2,6 ГБ, Android 11 или новее и iPhone), которая сама читает фото чека, тоже на телефоне. Каждое поле вы проверяете перед сохранением.",
 
     "feat.expenses.title": "Разовые и регулярные расходы",
     "feat.expenses.body":
@@ -1051,21 +1072,21 @@ export const translations = {
 
     "privacy.title": "Конфиденциальность",
     "privacy.body":
-      "Трошкомир — это серверное приложение: всё, что вы вводите, хранится на сервере, который я сам держу дома, а не только на телефоне. По умолчанию эти данные хранятся в читаемом виде, и для большинства этого достаточно. Если хотите более надёжную защиту, включите сквозное шифрование в настройках приложения — тогда даже я не смогу прочитать описания ваших расходов или чеки. Шифрование опционально и по умолчанию выключено. Честно: я не читаю ваши данные, и мне не интересно, что вы покупаете и у кого... хотя реальные цены на аренду в Белграде было бы забавно узнать. Я их не продаю и не передаю никому для рекламы; несколько сервисов, без которых приложение не работает (отчёты о сбоях, push-уведомления, приблизительное место входа, чеки с налоговых порталов), получают только свою часть, и политика конфиденциальности перечисляет каждый из них.",
+      "Трошкомир — это серверное приложение: всё, что вы вводите, хранится на сервере, который я сам держу дома, а не только на телефоне. По умолчанию эти данные хранятся в читаемом виде, и для большинства этого достаточно. Если хотите более надёжную защиту, включите сквозное шифрование в настройках приложения — тогда даже я не смогу прочитать описания ваших расходов и заметки. Исключение — чеки, отсканированные по QR-коду: сервер получает и читает их и хранит в кэше 24 часа. Шифрование опционально и по умолчанию выключено. Честно: я не читаю ваши данные, и мне не интересно, что вы покупаете и у кого... хотя реальные цены на аренду в Белграде было бы забавно узнать. Я их не продаю и не передаю никому для рекламы; сервисы, без которых приложение не работает (отчёты о сбоях, push-уведомления, приблизительное место входа, чеки с налоговых порталов, курсы валют, доставка почты, хостинг сайта), получают только свою часть, и политика конфиденциальности их описывает.",
     "privacy.localAi.title": "Чеки и локальный ИИ",
     "privacy.localAi.body":
-      "Обработка изображения чека остаётся на телефоне: ML Kit извлекает текст, а выбранная локальная модель (одна из трёх опциональных) локально предлагает продавца, сумму, дату, валюту, способ оплаты, категорию и теги. Файл загружается с Hugging Face, и на устройстве хранится только одна модель одновременно; чек и OCR-текст никогда не отправляются в облачный ИИ-сервис. Расход попадает в Трошкомир только после вашей проверки и сохранения.",
+      "Обработка изображения чека остаётся на телефоне: ML Kit извлекает текст, а выбранная опциональная локальная модель прямо на телефоне предлагает продавца, сумму, дату, валюту, способ оплаты, категорию и теги. Версия приложения 1.4.43 предлагает три текстовые модели; начиная с версии 1.4.47 есть и визуальная модель, которая сама читает фото. Файл модели загружается с Hugging Face, и на устройстве хранится только одна модель одновременно; чек и OCR-текст никогда не отправляются в облачный ИИ-сервис. Фото никогда не покидает телефон, но до сохранения приложение отправляет на сервер Трошкомира название продавца и, в зависимости от версии приложения, номер чека или ссылку на него, чтобы подсказать теги по вашим прежним расходам и распознать дубликаты. Сам расход сохраняется только после вашей проверки и сохранения.",
 
     "privacy.whoSees.title": "Кто может увидеть мои данные?",
     "privacy.whoSees.body":
-      "По умолчанию — технически да: сервер хранит то, что вы вводите, в читаемом виде, а суммы и даты нужны ему всегда, чтобы считать бюджеты и итоги. На практике я их не читаю и не анализирую. Если хотите техническую гарантию, а не просто обещание, включите сквозное шифрование в настройках: тогда описания, заметки и детали чеков станут нечитаемыми для сервера — и для меня тоже. Какие внешние сервисы получают часть ваших данных и какую именно, указано в политике конфиденциальности.",
+      "По умолчанию — технически да: сервер хранит то, что вы вводите, в читаемом виде, а суммы и даты нужны ему всегда, чтобы считать бюджеты и итоги. На практике я их не читаю и не анализирую. Если хотите техническую гарантию, а не просто обещание, включите сквозное шифрование в настройках: тогда описания, заметки и детали чеков станут нечитаемыми для сервера — и для меня тоже. Два исключения: чеки, отсканированные по QR-коду, которые сервер получает и читает, и название продавца и номер чека или ссылка на него, которые приложение отправляет во время сканирования. Какие внешние сервисы получают часть ваших данных и какую именно, описано в политике конфиденциальности.",
     "privacy.notDoes.title": "Чего Трошкомир не делает",
     "privacy.notDoes.item1": "Не показывает рекламу и не использует рекламные SDK.",
     "privacy.notDoes.item2": "Не продаёт ваши финансовые данные никому.",
     "privacy.notDoes.item3":
       "Не отправляет изображения чеков или OCR-текст в облачный ИИ-сервис.",
     "privacy.notDoes.item4":
-      "Не передаёт ваши данные никому, кроме сервисов, без которых не может работать. Каждый из них и то, что именно он получает, указаны в политике конфиденциальности.",
+      "Не передаёт ваши данные никому, кроме сервисов, без которых не может работать. Политика конфиденциальности описывает их и то, что получает каждый из них.",
 
     "about.heading": "Об авторе",
     "about.name": "Никола Дашич",
@@ -1098,7 +1119,9 @@ export const translations = {
     "deleteAccount.emailPlaceholder": "you@example.com",
     "deleteAccount.sendCodeButton": "Отправить код подтверждения",
     "deleteAccount.sending": "Отправка...",
-    "deleteAccount.codeSentIntro": "Мы отправили шестизначный код на:",
+    "deleteAccount.codeSentIntro": "Если с этим адресом связан аккаунт, шестизначный код придёт на:",
+    "deleteAccount.codeSentHint":
+      "Код не отправляется, если с адресом не связан аккаунт или на сегодня для него исчерпан лимит кодов. Если в течение нескольких минут ничего не придёт, проверьте папку «Спам» или попробуйте позже.",
     "deleteAccount.codeLabel": "Код подтверждения",
     "deleteAccount.passwordLabel": "Пароль аккаунта",
     "deleteAccount.warning":
@@ -1114,7 +1137,12 @@ export const translations = {
     "deleteAccount.errorGeneric":
       "Что-то пошло не так. Попробуйте ещё раз через минуту.",
     "deleteAccount.errorRateLimited":
-      "Слишком много попыток. Подождите минуту и попробуйте снова.",
+      "Слишком много попыток. Попробуйте позже.",
+    "deleteAccount.errorRateLimitedWait":
+      "Слишком много попыток. Попробуйте снова через {wait}.",
+    "deleteAccount.waitSeconds": "секунду|секунды|секунд",
+    "deleteAccount.waitMinutes": "минуту|минуты|минут",
+    "deleteAccount.waitHours": "час|часа|часов",
     "deleteAccount.errorInvalidCodeOrPassword":
       "Неверный код или пароль, либо срок действия кода истёк. Проверьте оба поля или запросите новый код.",
   },
