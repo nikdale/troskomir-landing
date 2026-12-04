@@ -220,7 +220,7 @@ function toLatinDocument(doc: LegalDocument): LegalDocument {
 
 const privacyPolicySr: LegalDocument = {
   title: "Политика приватности",
-  effective: "Важи од: [[ДАТУМ ОБЈАВЕ: унети пре објављивања]]",
+  effective: "Важи од: 4. децембар 2026.",
   intro: [
     "Трошкомир је апликација за праћење личних финансија: трошкова, прихода, позајмица, штедње, буџета, путовања и подсетника.",
     `Руковалац подацима је ${DATA_CONTROLLER_SR} (Србија). За сва питања о приватности пишите на <a href="mailto:${PRIVACY_CONTACT_EMAIL}">${PRIVACY_CONTACT_EMAIL}</a>.`,
@@ -348,7 +348,7 @@ const privacyPolicySr: LegalDocument = {
 
 const privacyPolicyEn: LegalDocument = {
   title: "Privacy Policy",
-  effective: "Effective: [[PUBLICATION DATE: fill in before publishing]]",
+  effective: "Effective: 4 December 2026",
   intro: [
     "Troškomir is a personal finance app for tracking expenses, incomes, loans, savings, budgets, trips and reminders.",
     `The data controller is ${DATA_CONTROLLER} (Serbia). For any privacy question, write to <a href="mailto:${PRIVACY_CONTACT_EMAIL}">${PRIVACY_CONTACT_EMAIL}</a>.`,
@@ -476,7 +476,7 @@ const privacyPolicyEn: LegalDocument = {
 
 const privacyPolicyRu: LegalDocument = {
   title: "Политика конфиденциальности",
-  effective: "Действует с: [[ДАТА ПУБЛИКАЦИИ: заполнить перед публикацией]]",
+  effective: "Действует с: 4 декабря 2026 г.",
   intro: [
     "Трошкомир — приложение для учёта личных финансов: расходов, доходов, займов, накоплений, бюджетов, поездок и напоминаний.",
     `Оператор данных — ${DATA_CONTROLLER_RU} (Сербия). По любым вопросам о конфиденциальности пишите на <a href="mailto:${PRIVACY_CONTACT_EMAIL}">${PRIVACY_CONTACT_EMAIL}</a>.`,
