@@ -86,7 +86,17 @@ import type { Lang } from "./translations";
  *  - crash-report text: `error_handler.dart` (sanitised from 1.4.47; 1.4.43
  *    sends the raw message from two handlers);
  *  - the vision model: `device_info.dart` (Android 11+ only; iOS gated off);
- *  - the backup export: `backup_restore_screen.dart` (plain JSON/TXT).
+ *  - the backup export: `backup_restore_screen.dart` (plain JSON/TXT);
+ *  - the phone's own backups: `android/app/src/main/res/xml/backup_rules.xml`
+ *    and `data_extraction_rules.xml` (1.4.43 leaves the offline database in;
+ *    1.4.47 and later exclude it; secure storage and the widget files are
+ *    excluded in every version, the plain preferences and the notification
+ *    plugin's reminder cache in none) and `database.dart` (iOS exclusion
+ *    from 1.4.47);
+ *  - the mail server's history: set in the mail server itself, not in any
+ *    repository (its defaults: message content 30 days, delivery records
+ *    60 days; opens and clicks are tracked only for a sending domain that
+ *    has a tracking domain set up there).
  */
 
 export interface LegalSection {
@@ -269,7 +279,7 @@ const privacyPolicySr: LegalDocument = {
         "Изузетак су и рачуни скенирани преко QR кода, а од верзије апликације 1.4.47 и рачуни потврђени на страници пореске управе за проверу. Да би рачун преузео са пореског портала, наш сервер мора да га прочита, па види садржај рачуна и када је заштита података укључена, и чува га у привременој меморији (кешу) 24 сата, да поновно скенирање истог рачуна не би поново ишло на портал.",
         "Део текста са рачуна стиже до сервера у читљивом облику и када је заштита података укључена. Док скенирате или фотографишете рачун и проверавате га пре чувања, као и када се синхронизује рачун скениран без интернета, апликација нашем серверу шаље назив продавца и, зависно од верзије апликације, број рачуна или линк рачуна, да би пронашла ваше раније трошкове код тог продавца и упозорила вас на дупликат (види „Камера и фотографије“).",
         "Резервна копија коју извезете из апликације је обична, нешифрована датотека, и када је заштита података укључена. Свако ко дође до те датотеке, или до копије коју задржи апликација преко које је делите, може да је прочита.",
-        "Апликација чува и офлајн копију ваших података на самом телефону, како бисте их видели без интернета. Та копија је шифрована засебним кључем уређаја, а не вашом лозинком за заштиту података — што значи да остаје читљива и док је апликација закључана. Њени записи се бришу при одјави и при брисању налога; после брисања преко веб странице, онда када се апликација следећи пут повеже са сервером.",
+        "Апликација чува и офлајн копију ваших података на самом телефону, како бисте их видели без интернета. Та копија је шифрована засебним кључем уређаја, а не вашом лозинком за заштиту података — што значи да остаје читљива и док је апликација закључана. Њени записи се бришу при одјави и при брисању налога; после брисања преко веб странице, онда када се апликација следећи пут повеже са сервером. Ако телефон прави резервну копију апликација на ваш Google или Apple налог или на рачунар, или их преноси на нови телефон, у тој копији или преносу могу да се нађу и подешавања апликације, статистика коришћења која још није послата, оно што приказују њени заказани подсетници и виџети (на пример стални трошак и његов износ или назив лојалти картице), а у верзији апликације 1.4.43 и ова офлајн копија, чији садржај остаје шифрован кључем уређаја који с њом не прелази на други телефон.",
         "Од верзије апликације 1.4.48 одјава више не брише кључ заштите података са телефона, па ни одјава која следи после брисања налога. Он остаје у безбедном складишту телефона, закључан и везан за налог који се одјавио, да би се, ако се исти налог поново пријави у року од 30 дана, заштита података наставила чим је откључате. Кључ се брише чим се на телефону пријави други налог, а иначе после тих 30 дана; та провера се обавља при покретању апликације, па ако се апликација не отвара, кључ остаје до њеног следећег покретања. Раније верзије бришу кључ при одјави.",
       ],
     },
@@ -318,7 +328,7 @@ const privacyPolicySr: LegalDocument = {
         "Резервне копије: ноћне резервне копије базе (шифроване) чувају се 31 дан; копије направљене непосредно пре ажурирања до око месец дана (раније копије највише 15 дана, али најновија се чува док је ноћно чишћење не уклони, око 31 дан након што је направљена); недељне слике целог сервера, које садрже и ноћне копије, 4 недеље; после тога се бришу.",
         "Извештаји о падовима: 90 дана, према правилима задржавања услуге Firebase Crashlytics.",
         "Серверски дневници (логови), у којима се бележе IP адресе, а понекад и име које сте унели: док их сервер не препише према својим подешавањима; не бришу се са вашим налогом.",
-        "Копије е-порука које шаљемо, у историји порука нашег сервера за е-пошту: онолико дуго колико је на том серверу подешено; не бришу се са вашим налогом.",
+        "Е-поруке које шаљемо и оно што наш сервер за е-пошту о њима бележи, на пример њихова испорука, у његовој историји порука: онолико дуго колико је на том серверу подешено; не бришу се са вашим налогом.",
         "Статистика коришћења: чува се на нашем серверу; није одређен краћи рок за брисање, па може да се чува годинама. Не садржи идентификатор налога, па се не брише заједно са вашим налогом.",
       ],
     },
@@ -406,7 +416,7 @@ const privacyPolicyEn: LegalDocument = {
         "Receipts scanned from a QR code are an exception too, and from app version 1.4.47 so are receipts confirmed on the tax authority's verification page. To fetch a receipt from the tax portal our server has to read it, so it sees the receipt's contents even with Data Protection on, and keeps them in a short-lived cache for 24 hours so that scanning the same receipt again does not ask the portal twice.",
         "Some receipt text also reaches the server in readable form with Data Protection on. While you scan or photograph a receipt and check it before saving, and when a receipt scanned without a connection syncs, the app sends the merchant name and, depending on the app version, the receipt number or the receipt's link to our server, to find your earlier expenses from that merchant and to warn you about a duplicate (see “Camera and photos”).",
         "A backup you export from the app is a plain, unencrypted file, even with Data Protection on. Anyone who gets the file, or a copy kept by the app you share it with, can read it.",
-        "The app also keeps an offline copy of your data on the phone itself, so you can read it with no connection. That copy is encrypted under a separate device key rather than your Data Protection password — which means it stays readable while the app is locked. Its records are deleted on logout and on account deletion; after a deletion on the website, that happens the next time the app reaches the server.",
+        "The app also keeps an offline copy of your data on the phone itself, so you can read it with no connection. That copy is encrypted under a separate device key rather than your Data Protection password — which means it stays readable while the app is locked. Its records are deleted on logout and on account deletion; after a deletion on the website, that happens the next time the app reaches the server. If your phone backs up its apps to your Google or Apple account or to a computer, or moves them to a new phone, that backup or transfer can also contain the app's settings, usage statistics not yet sent, what its scheduled reminders and widgets show (for example a recurring expense and its amount, or a loyalty card's name) and, in app version 1.4.43, this offline copy, whose contents stay encrypted with a device key that does not go with it to another phone.",
         "From app version 1.4.48, signing out no longer deletes the Data Protection key from the phone, and neither does the sign-out that follows deleting your account. It stays in the phone's secure storage, locked and bound to the account that signed out, so that if the same account signs back in within 30 days, Data Protection carries on once you unlock it. The key is deleted as soon as a different account signs in on the phone, and otherwise after those 30 days; that check runs when the app starts, so if the app is not opened the key stays until its next start. Earlier versions delete the key at sign-out.",
       ],
     },
@@ -455,7 +465,7 @@ const privacyPolicyEn: LegalDocument = {
         "Backups: nightly database backups (encrypted) for 31 days; copies made just before an update for up to about a month (earlier ones for at most 15 days, but the newest one is kept until the nightly clean-up removes it, about 31 days after it was made); and weekly images of the whole server, which also contain the nightly backups, for 4 weeks; after that they are deleted.",
         "Crash reports: 90 days, under Firebase Crashlytics' retention rules.",
         "Server logs, which record IP addresses and sometimes a name you entered: until the server overwrites them under its log settings; they are not deleted with your account.",
-        "Copies of the e-mails we send, in our mail server's message history: for as long as that server is set to keep them; they are not deleted with your account.",
+        "The e-mails we send and what our mail server records about them, such as their delivery, in its message history: for as long as that server is set to keep them; they are not deleted with your account.",
         "Usage statistics: kept on our server; no shorter deletion period has been set, so they can be kept for years. They contain no account ID, so they are not deleted together with your account.",
       ],
     },
@@ -543,7 +553,7 @@ const privacyPolicyRu: LegalDocument = {
         "Исключение составляют и чеки, отсканированные по QR-коду, а начиная с версии приложения 1.4.47 — и чеки, подтверждённые на странице проверки налоговой службы. Чтобы получить чек с налогового портала, наш сервер должен его прочитать, поэтому он видит содержимое чека даже при включённой защите данных и хранит его во временном кэше 24 часа, чтобы повторное сканирование того же чека не обращалось к порталу ещё раз.",
         "Часть текста чеков тоже попадает на сервер в читаемом виде даже при включённой защите данных. Пока вы сканируете или фотографируете чек и проверяете его перед сохранением, а также когда синхронизируется чек, отсканированный без интернета, приложение отправляет на наш сервер название продавца и, в зависимости от версии приложения, номер чека или ссылку на чек, чтобы найти ваши прежние расходы у этого продавца и предупредить о дубликате (см. «Камера и фотографии»).",
         "Резервная копия, которую вы экспортируете из приложения, — обычный незашифрованный файл, даже при включённой защите данных. Любой, кто получит этот файл или копию, сохранённую приложением, через которое вы им поделились, сможет его прочитать.",
-        "Приложение также хранит офлайн-копию ваших данных на самом телефоне, чтобы вы могли читать их без интернета. Эта копия зашифрована отдельным ключом устройства, а не паролем защиты данных — то есть остаётся читаемой, пока приложение заблокировано. Её записи удаляются при выходе из аккаунта и при удалении аккаунта; после удаления на сайте — при следующем подключении приложения к серверу.",
+        "Приложение также хранит офлайн-копию ваших данных на самом телефоне, чтобы вы могли читать их без интернета. Эта копия зашифрована отдельным ключом устройства, а не паролем защиты данных — то есть остаётся читаемой, пока приложение заблокировано. Её записи удаляются при выходе из аккаунта и при удалении аккаунта; после удаления на сайте — при следующем подключении приложения к серверу. Если телефон делает резервную копию приложений в ваш аккаунт Google или Apple или на компьютер либо переносит их на новый телефон, в эту копию или перенос могут попасть также настройки приложения, ещё не отправленная статистика использования, то, что показывают его запланированные напоминания и виджеты (например, регулярный расход и его сумма или название карты лояльности), а в версии приложения 1.4.43 и эта офлайн-копия, содержимое которой остаётся зашифрованным ключом устройства, который вместе с ней на другой телефон не переносится.",
         "Начиная с версии приложения 1.4.48 выход из аккаунта больше не удаляет ключ защиты данных с телефона, в том числе выход, который следует за удалением учётной записи. Он остаётся в защищённом хранилище телефона, заблокированный и привязанный к аккаунту, из которого вы вышли, чтобы при повторном входе в тот же аккаунт в течение 30 дней защита данных продолжила работать, как только вы её разблокируете. Ключ удаляется, как только на телефоне выполняется вход в другой аккаунт, а иначе — по истечении этих 30 дней; эта проверка выполняется при запуске приложения, поэтому, если приложение не открывать, ключ остаётся до следующего запуска. Более ранние версии удаляют ключ при выходе.",
       ],
     },
@@ -592,7 +602,7 @@ const privacyPolicyRu: LegalDocument = {
         "Резервные копии: ночные резервные копии базы данных (зашифрованные) хранятся 31 день; копии, сделанные непосредственно перед обновлением, — примерно до месяца (более ранние не более 15 дней, а самая новая хранится, пока её не удалит ночная очистка, примерно через 31 день после создания); еженедельные образы всего сервера, в которых есть и ночные копии, — 4 недели; после этого они удаляются.",
         "Отчёты о сбоях: 90 дней, согласно правилам хранения Firebase Crashlytics.",
         "Серверные журналы (логи), в которых записываются IP-адреса, а иногда и введённое вами имя: пока сервер не перезапишет их согласно своим настройкам; вместе с учётной записью они не удаляются.",
-        "Копии отправленных нами писем в истории сообщений нашего почтового сервера: столько, сколько задано в настройках этого сервера; вместе с учётной записью они не удаляются.",
+        "Отправленные нами письма и то, что наш почтовый сервер о них записывает, например их доставка, в его истории сообщений: столько, сколько задано в настройках этого сервера; вместе с учётной записью они не удаляются.",
         "Статистика использования: хранится на нашем сервере; более короткий срок удаления не установлен, поэтому она может храниться годами. В ней нет идентификатора учётной записи, поэтому она не удаляется вместе с вашей учётной записью.",
       ],
     },
