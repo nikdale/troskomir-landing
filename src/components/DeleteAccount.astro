@@ -18,6 +18,13 @@ const i18n = {
   confirmPrompt: t('deleteAccount.confirmPrompt'),
   errorGeneric: t('deleteAccount.errorGeneric'),
   errorRateLimited: t('deleteAccount.errorRateLimited'),
+  errorRateLimitedWait: t('deleteAccount.errorRateLimitedWait'),
+  waitSeconds: t('deleteAccount.waitSeconds'),
+  waitMinutes: t('deleteAccount.waitMinutes'),
+  waitHours: t('deleteAccount.waitHours'),
+  // Plural rules for the wait above. Serbian has the same rules in both
+  // scripts, so sr-Latn asks for plain `sr`.
+  pluralLocale: lang === 'sr-Latn' ? 'sr' : lang,
   errorInvalidCodeOrPassword: t('deleteAccount.errorInvalidCodeOrPassword'),
 };
 ---
@@ -71,9 +78,15 @@ const i18n = {
     </form>
 
     <form id="da-code-form" class="hidden space-y-4">
+      <!--
+        The API answers the code request the same way whether or not the
+        address has an account and whether or not today's limit already
+        stopped the e-mail, so this must not claim that a code was sent.
+      -->
       <p class="text-sm text-text-muted">
         {t('deleteAccount.codeSentIntro')} <strong id="da-target-email" class="text-text"></strong>
       </p>
+      <p class="text-xs text-text-muted leading-relaxed">{t('deleteAccount.codeSentHint')}</p>
       <div>
         <label for="da-code" class="block text-sm font-medium mb-2">{t('deleteAccount.codeLabel')}</label>
         <input
@@ -184,6 +197,23 @@ const i18n = {
     alertBox.textContent = '';
   }
 
+  // How long a 429 says to wait, in whole seconds, or null when it does not
+  // say. The API puts it in the body as `retryAfterSeconds` (and in a
+  // Retry-After header, which a cross-origin page can only read if the API
+  // exposes it, so the body comes first).
+  async function readRetryAfter(res) {
+    try {
+      const body = await res.json();
+      const seconds = Number(body && body.retryAfterSeconds);
+      if (Number.isFinite(seconds) && seconds > 0) return Math.ceil(seconds);
+    } catch {
+      // Not JSON: fall through to the header.
+    }
+    const header = Number(res.headers.get('Retry-After'));
+    if (Number.isFinite(header) && header > 0) return Math.ceil(header);
+    return null;
+  }
+
   async function postJson(path, body) {
     try {
       const res = await fetch(apiBase + path, {
@@ -191,10 +221,44 @@ const i18n = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      return { ok: res.ok, status: res.status };
+      const retryAfterSeconds = res.status === 429 ? await readRetryAfter(res) : null;
+      return { ok: res.ok, status: res.status, retryAfterSeconds };
     } catch {
-      return { ok: false, status: 0 };
+      return { ok: false, status: 0, retryAfterSeconds: null };
     }
+  }
+
+  // "45 seconds", "5 minutes", "60 minutes", "3 hours": the same steps the
+  // API's own English message uses. Each unit string holds the forms for the
+  // plural categories one|few|other, already in the case the sentence needs
+  // (Serbian "за 21 секунду", Russian "через 1 минуту").
+  function describeWait(seconds) {
+    let count = seconds;
+    let forms = i18n.waitSeconds;
+    if (seconds > 90 * 60) {
+      count = Math.ceil(seconds / 3600);
+      forms = i18n.waitHours;
+    } else if (seconds > 90) {
+      count = Math.ceil(seconds / 60);
+      forms = i18n.waitMinutes;
+    }
+    const [one, few, other] = forms.split('|');
+    let category = 'other';
+    try {
+      category = new Intl.PluralRules(i18n.pluralLocale).select(count);
+    } catch {
+      category = count === 1 ? 'one' : 'other';
+    }
+    const word = category === 'one' ? one : category === 'few' ? few : other;
+    return count + ' ' + word;
+  }
+
+  // A rate limit with a known wait names it; without one the page says
+  // "later" rather than guessing (step 1 is limited per hour, so the old
+  // fixed one-minute message was wrong for it).
+  function rateLimitMessage(retryAfterSeconds) {
+    if (retryAfterSeconds === null) return i18n.errorRateLimited;
+    return i18n.errorRateLimitedWait.replace('{wait}', describeWait(retryAfterSeconds));
   }
 
   emailForm.addEventListener('submit', async (e) => {
@@ -207,13 +271,13 @@ const i18n = {
     sendBtn.disabled = true;
     sendBtn.textContent = i18n.sending;
 
-    const { ok, status } = await postJson('/account-deletion/request', { email });
+    const { ok, status, retryAfterSeconds } = await postJson('/account-deletion/request', { email });
 
     sendBtn.disabled = false;
     sendBtn.textContent = originalLabel;
 
     if (status === 429) {
-      showAlert(i18n.errorRateLimited);
+      showAlert(rateLimitMessage(retryAfterSeconds));
       return;
     }
     if (!ok) {
@@ -248,7 +312,7 @@ const i18n = {
     confirmBtn.disabled = true;
     confirmBtn.textContent = i18n.deleting;
 
-    const { ok, status } = await postJson('/account-deletion/confirm', {
+    const { ok, status, retryAfterSeconds } = await postJson('/account-deletion/confirm', {
       email: currentEmail,
       code,
       password,
@@ -258,20 +322,18 @@ const i18n = {
     confirmBtn.textContent = originalLabel;
 
     if (status === 429) {
-      showAlert(i18n.errorRateLimited);
+      showAlert(rateLimitMessage(retryAfterSeconds));
       return;
     }
     if (!ok) {
       // Any other 4xx means the code or the password was not accepted, and the
-      // page cannot know which: the backend in production answers a wrong
-      // password with 401 and a wrong or expired code with 400, and once the
-      // deletion-confirm hardening ships every failure (unknown address, wrong
+      // page cannot know which: every failure (unknown address, wrong
       // password, wrong, expired or used-up code) is one identical 400, so the
-      // public form no longer tells a stranger whether an address has an
-      // account. The message therefore names both, and works under either
-      // backend. No response at all (status 0) or a 5xx is not the user's
-      // input being wrong, and saying so sends people re-requesting codes
-      // through an outage.
+      // public form does not tell a stranger whether an address has an
+      // account. The message therefore names both (an older backend's 401 for
+      // a wrong password reads the same). No response at all (status 0) or a
+      // 5xx is not the user's input being wrong, and saying so sends people
+      // re-requesting codes through an outage.
       showAlert(status === 0 || status >= 500 ? i18n.errorGeneric : i18n.errorInvalidCodeOrPassword);
       return;
     }

@@ -150,8 +150,12 @@ const csp = [
     <link rel="icon" type="image/png" href={`${base}app-icon.png`} />
     <title>{pageTitle}</title>
 
-    <!-- Self-hosted Umami (troskomir-bekend/deploy/analytics) — cookieless,
-         no PII. Omitted entirely when ANALYTICS_URL isn't set at build time
+    <!-- Self-hosted Umami (troskomir-bekend/deploy/analytics), cookieless.
+         Each page view sends the page URL (with any query and fragment),
+         referrer, title, screen size and language; the request also carries
+         the visitor's IP address and user-agent, from which Umami derives a
+         session identifier and the city. See the privacy policy.
+         Omitted entirely when ANALYTICS_URL isn't set at build time
          (e.g. local dev), rather than shipping a script pointed at nothing. -->
     {ANALYTICS_URL && (
       <script is:inline defer src={`${ANALYTICS_URL}/script.js`} data-website-id={UMAMI_WEBSITE_ID}></script>

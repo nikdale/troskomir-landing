@@ -103,6 +103,38 @@ test('the policy admits the offline cache is not behind the vault lock', () => {
   }
 });
 
+test('the policy does not repeat claims that were found untrue', () => {
+  // Each pair: a phrase that must be gone, and the corrected statement that
+  // must be there, per locale. Each was corrected after a review of what the app and server do.
+  const claims = {
+    'en/': {
+      gone: ['before an update for at most 15 days', 'send nothing to any other company', 'neither can be linked to your account', 'whichever of three optional local models', 'The photo and the recognised text stay on the device', 'Only the expense you create from it is sent'],
+      present: ['newest one is kept until the nightly clean-up', 'kurs.resenje.org', 'GitHub Pages', 'Cloudflare', 'reCAPTCHA', 'E-mail delivery', 'technically possible for us to link statistics', 'plain, unencrypted file', 'vision model of about 2.6 GB', 'Settings > On-device AI', 'signing out no longer deletes the Data Protection key'],
+    },
+    '': {
+      gone: ['ажурирања највише 15 дана', 'не шаљу ништа другим компанијама', 'не може се повезати са вашим налогом', 'за коју год од три опционе', 'Фотографија и препознати текст остају на уређају', 'На сервер одлази само трошак који из ње направите'],
+      present: ['најновија се чува док је ноћно чишћење', 'kurs.resenje.org', 'GitHub Pages', 'Cloudflare', 'reCAPTCHA', 'Слање е-поште', 'технички бисмо могли да повежемо статистику', 'нешифрована датотека', 'визуелни модел од око 2,6 GB', 'Подешавања > Локални АИ', 'одјава више не брише кључ заштите података'],
+    },
+    'sr-Latn/': {
+      gone: ['ažuriranja najviše 15 dana', 'ne šalju ništa drugim kompanijama', 'ne može se povezati sa vašim nalogom'],
+      present: ['najnovija se čuva dok je noćno čišćenje', 'tehnički bismo mogli da povežemo statistiku', 'nešifrovana datoteka', 'Podešavanja > Lokalni AI', 'odjava više ne briše ključ zaštite podataka'],
+    },
+    'ru/': {
+      gone: ['— не более 15 дней, а', 'ничего не передают другим компаниям', 'их данные нельзя связать', 'любой из трёх опциональных', 'Фото и распознанный текст остаются на устройстве', 'На сервер отправляется только созданный из него расход'],
+      present: ['самая новая хранится, пока её не удалит ночная очистка', 'kurs.resenje.org', 'GitHub Pages', 'Cloudflare', 'reCAPTCHA', 'Доставка электронной почты', 'технически мы могли бы связать статистику', 'незашифрованный файл', 'визуальная модель размером около 2,6 ГБ', 'Настройки > Локальный ИИ', 'выход из аккаунта больше не удаляет ключ защиты данных'],
+    },
+  };
+  for (const [prefix, {gone, present}] of Object.entries(claims)) {
+    const body = text(page(`${prefix}privacy`));
+    for (const phrase of gone) {
+      assert.ok(!body.includes(phrase), `${prefix}privacy still says: ${phrase}`);
+    }
+    for (const phrase of present) {
+      assert.ok(body.includes(phrase), `${prefix}privacy is missing: ${phrase}`);
+    }
+  }
+});
+
 test('the policy states data-subject rights and the supervisory authority', () => {
   for (const prefix of LOCALE_PREFIXES) {
     const body = text(page(`${prefix}privacy`));
