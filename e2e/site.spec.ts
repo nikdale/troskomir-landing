@@ -242,7 +242,7 @@ test('deletion: the step after a code request does not claim a code was sent', a
   const form = page.locator('#da-code-form');
   await expect(form).toBeVisible();
   await expect(form).toContainText('If this address has an account, a six-digit code is on its way to: synthetic@example.invalid');
-  await expect(form).toContainText("today's limit of codes");
+  await expect(form).toContainText('a limit on codes for it has been reached');
   await expect(form).not.toContainText('We sent');
 });
 

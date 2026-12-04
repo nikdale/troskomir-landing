@@ -25,7 +25,9 @@ const DIST = new URL('../dist/', import.meta.url).pathname;
 const EXPECT = {
   '': {
     password: /потврђујете тим кодом и лозинком налога/,
-    backups: /резервним копијама нестају са тим копијама, најкасније за 60 дана/,
+    backups: /резервним копијама нестају са тим копијама, по правилу у року од 60 дана/,
+    allGone: ['Сви ваши подаци', 'Ваш налог и сви подаци су обрисани'],
+    exceptions: 'осим онога што',
     error: 'Код или лозинка нису тачни, или је код истекао.',
     stale: 'Нетачан или истекао код',
     sent: 'Послали смо шестоцифрени код',
@@ -34,7 +36,9 @@ const EXPECT = {
   },
   'sr-Latn/': {
     password: /potvrđujete tim kodom i lozinkom naloga/,
-    backups: /rezervnim kopijama nestaju sa tim kopijama, najkasnije za 60 dana/,
+    backups: /rezervnim kopijama nestaju sa tim kopijama, po pravilu u roku od 60 dana/,
+    allGone: ['Svi vaši podaci', 'Vaš nalog i svi podaci su obrisani'],
+    exceptions: 'osim onoga što',
     error: 'Kod ili lozinka nisu tačni, ili je kod istekao.',
     stale: 'Netačan ili istekao kod',
     sent: 'Poslali smo šestocifreni kod',
@@ -43,7 +47,9 @@ const EXPECT = {
   },
   'en/': {
     password: /confirm with that code and your account password/,
-    backups: /our backups disappears with those backups, within 60 days/,
+    backups: /our backups disappears with those backups, normally within 60 days/,
+    allGone: ['All your data (', 'Your account and all its data have been deleted'],
+    exceptions: 'apart from what the privacy policy lists',
     error: 'The code or the password is incorrect, or the code has expired.',
     stale: 'Incorrect or expired code',
     sent: 'We sent a six-digit code',
@@ -52,7 +58,9 @@ const EXPECT = {
   },
   'ru/': {
     password: /подтверждаете удаление этим кодом и паролем аккаунта/,
-    backups: /резервных копиях исчезнут вместе с этими копиями не позднее чем через 60 дней/,
+    backups: /резервных копиях исчезнут вместе с этими копиями, как правило, в течение 60 дней/,
+    allGone: ['Все ваши данные', 'Ваш аккаунт и все данные удалены'],
+    exceptions: 'кроме того, что перечислено в политике конфиденциальности',
     error: 'Неверный код или пароль, либо срок действия кода истёк.',
     stale: 'Неверный или истёкший код',
     sent: 'Мы отправили шестизначный код',
@@ -93,6 +101,18 @@ for (const [prefix, want] of Object.entries(EXPECT)) {
     assert.ok(!html.includes(want.sent), `${name}: still says the code was sent`);
     assert.ok(html.includes(want.neutral), `${name}: the neutral code-request wording is missing`);
     assert.ok(!html.includes(want.minute), `${name}: still tells everyone to wait a minute`);
+  });
+
+  test(`${name} does not promise that every trace is erased`, () => {
+    // Deletion leaves a few things behind for a while, which the privacy
+    // policy lists; the warning and the confirmation point there instead of
+    // saying all data is gone.
+    const body = text(load(prefix));
+    for (const phrase of want.allGone) {
+      assert.ok(!body.includes(phrase), `${name}: still says ${phrase}`);
+    }
+    const hits = body.split(want.exceptions).length - 1;
+    assert.equal(hits, 2, `${name}: expected the pointer to the policy in the warning and in the success message`);
   });
 
   test(`${name} names both the code and the password when a confirm is refused`, () => {
