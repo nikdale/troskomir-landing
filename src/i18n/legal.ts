@@ -250,7 +250,7 @@ const privacyPolicySr: LegalDocument = {
       heading: "Које податке чувамо",
       bullets: [
         "Подаци о налогу: име, адреса е-поште, лозинка у хешираном облику и подаци о сесији.",
-        "Финансијски записи које уносите: трошкови, приходи, позајмице, штедња, буџети, картице и записи везани за путовања.",
+        "Финансијски записи и други подаци које уносите у апликацију, као што су трошкови и приходи (и стални), позајмице, штедња, буџети, картице, лојалти картице, валутни базени, курсеви, категорије, ознаке, домаћинства и записи везани за путовања.",
         "Подаци са скенираних фискалних рачуна: продавац, износ, датум и ставке рачуна, као и остало што рачун садржи, на пример порески број и адреса продавца, начин плаћања и линк рачуна.",
         "Подсетници и подешавања апликације.",
         "Обавештења на списку обавештења у апликацији и push токен вашег уређаја, ако укључите push обавештења.",
@@ -387,7 +387,7 @@ const privacyPolicyEn: LegalDocument = {
       heading: "What we store",
       bullets: [
         "Account details: name, e-mail address, your password in hashed form and session data.",
-        "Financial records you enter: expenses, incomes, loans, savings, budgets, cards and trip-related entries.",
+        "Financial records and other entries you make in the app, such as expenses and incomes (recurring ones too), loans, savings, budgets, cards, loyalty cards, currency pools, exchange rates, categories, tags, households and trip-related entries.",
         "Data from scanned fiscal receipts: merchant, amount, date and line items, and the rest of what the receipt shows, such as the seller's tax number and address, the payment method and the receipt's link.",
         "Reminders and app preferences.",
         "The notifications listed in the app's notification inbox, and your device's push token if you turn on push notifications.",
@@ -524,7 +524,7 @@ const privacyPolicyRu: LegalDocument = {
       heading: "Какие данные мы храним",
       bullets: [
         "Данные учётной записи: имя, адрес электронной почты, пароль в хешированном виде и данные сессии.",
-        "Финансовые записи, которые вы вводите: расходы, доходы, займы, накопления, бюджеты, карты и записи о поездках.",
+        "Финансовые записи и другие данные, которые вы вводите в приложении, например расходы и доходы (в том числе регулярные), займы, накопления, бюджеты, карты, карты лояльности, валютные пулы, курсы валют, категории, теги, домохозяйства и записи о поездках.",
         "Данные отсканированных фискальных чеков: продавец, сумма, дата и позиции чека, а также остальное, что есть в чеке, например налоговый номер и адрес продавца, способ оплаты и ссылка на чек.",
         "Напоминания и настройки приложения.",
         "Уведомления в разделе «Входящие уведомления» приложения и push-токен вашего устройства, если вы включите push-уведомления.",
