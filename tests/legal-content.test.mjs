@@ -322,3 +322,46 @@ test('the homepage summary no longer claims the data is never shared (V-PRIV-27)
     }
   }
 });
+
+test('the policy names the off-site backup copy and no longer says backups stay at home', () => {
+  // The nightly backup can also upload an encrypted copy to a Backblaze B2
+  // bucket. The policy has to say so before the first upload, both where it
+  // says where data is stored and in the list of third-party services.
+  const want = {
+    '': {
+      gone: 'И резервне копије се чувају само на опреми',
+      present: ['Backblaze (услуга B2 Cloud Storage, регион EU Central, Амстердам, Холандија)', 'чува шифровану копију ноћних резервних копија базе ван наших просторија', 'нестаје најкасније 34 дана после отпремања', '(Backblaze B2, Амстердам): закључана 30 дана'],
+    },
+    'sr-Latn/': {
+      gone: 'I rezervne kopije se čuvaju samo na opremi',
+      present: ['Backblaze (usluga B2 Cloud Storage, region EU Central, Amsterdam, Holandija)', 'čuva šifrovanu kopiju noćnih rezervnih kopija baze van naših prostorija', 'nestaje najkasnije 34 dana posle otpremanja', '(Backblaze B2, Amsterdam): zaključana 30 dana'],
+    },
+    'en/': {
+      gone: 'Backups, too, are kept only on equipment',
+      present: ['Backblaze (B2 Cloud Storage, EU Central region, Amsterdam, the Netherlands)', 'keeps the encrypted off-site copy of the nightly database backups', 'gone within 34 days of upload', '(Backblaze B2, Amsterdam): locked for 30 days'],
+    },
+    'ru/': {
+      gone: 'Резервные копии тоже хранятся только на оборудовании',
+      present: ['Backblaze (сервис B2 Cloud Storage, регион EU Central, Амстердам, Нидерланды)', 'хранит зашифрованную копию ночных резервных копий базы данных за пределами нашей площадки', 'не позднее чем через 34 дня после загрузки', '(Backblaze B2, Амстердам): защищена от удаления 30 дней'],
+    },
+  };
+  for (const [prefix, {gone, present}] of Object.entries(want)) {
+    const body = text(page(`${prefix}privacy`));
+    assert.ok(!body.includes(gone), `${prefix}privacy still says backups stay on the controller's own equipment`);
+    for (const phrase of present) {
+      assert.ok(body.includes(phrase), `${prefix}privacy is missing: ${phrase}`);
+    }
+  }
+});
+
+test('the effective date is a real date, not the placeholder', () => {
+  // The off-site paragraph was prepared before its publication date was known,
+  // so the date was left as a "[[ … ]]" placeholder. This keeps the build red
+  // (and the deploy, which runs these tests) until a date is filled in.
+  for (const prefix of LOCALE_PREFIXES) {
+    for (const doc of ['privacy', 'terms']) {
+      const body = text(page(`${prefix}${doc}`));
+      assert.ok(!body.includes('[['), `${prefix}${doc} still shows the effective-date placeholder`);
+    }
+  }
+});
