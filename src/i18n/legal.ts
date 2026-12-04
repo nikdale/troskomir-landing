@@ -43,6 +43,11 @@ import type { Lang } from "./translations";
  *    nightly dumps too) and any off-host copy: together they must be gone
  *    within 60 days of a deletion or the deletion section becomes untrue.
  *    Only the nightly dumps are encrypted; the VM images are not;
+ *  - the off-site copy: `upload_backup` in `scripts/backup-db.sh` uploads
+ *    only the encrypted nightly files (`.gpg`); how long they stay is set on
+ *    the Backblaze B2 bucket, not in any repository (locked 30 days, gone
+ *    within 34). The "Where data is stored" paragraph and the retention line
+ *    say so and must be live before the first upload;
  *  - the geo-IP lookup: `src/auth/geo-ip.service.ts` (ipwho.is, IP only);
  *  - push text sent through FCM: `src/notifications/notification-content.ts`;
  *  - the shared QR-receipt cache: `src/fiscal-receipt/fiscal-receipt.service.ts`
@@ -215,7 +220,7 @@ function toLatinDocument(doc: LegalDocument): LegalDocument {
 
 const privacyPolicySr: LegalDocument = {
   title: "Политика приватности",
-  effective: "Важи од: 4. децембар 2026.",
+  effective: "Важи од: [[ДАТУМ ОБЈАВЕ: унети пре објављивања]]",
   intro: [
     "Трошкомир је апликација за праћење личних финансија: трошкова, прихода, позајмица, штедње, буџета, путовања и подсетника.",
     `Руковалац подацима је ${DATA_CONTROLLER_SR} (Србија). За сва питања о приватности пишите на <a href="mailto:${PRIVACY_CONTACT_EMAIL}">${PRIVACY_CONTACT_EMAIL}</a>.`,
@@ -247,7 +252,8 @@ const privacyPolicySr: LegalDocument = {
     {
       heading: "Где се подаци чувају",
       body: [
-        "Сервер се налази у Србији, на приватној инфраструктури којом управља руковалац, а не у комерцијалном облаку. Комуникација иде преко HTTPS-а. И резервне копије се чувају само на опреми којом руковалац сам управља; ноћне резервне копије базе су шифроване.",
+        "Сервер се налази у Србији, на приватној инфраструктури којом управља руковалац, а не у комерцијалном облаку. Комуникација иде преко HTTPS-а. Резервне копије се чувају на опреми којом руковалац сам управља; ноћне резервне копије базе су шифроване, а њихова шифрована копија чува се и ван наших просторија, како је описано испод.",
+        "Резервна копија ван наших просторија. Поред тога, шифрована копија ноћних резервних копија базе чува се код компаније Backblaze (услуга B2 Cloud Storage, регион EU Central, Амстердам, Холандија). Отпремају се само већ шифроване датотеке; Backblaze их не може прочитати. Свака копија је 30 дана закључана од брисања и нестаје најкасније 34 дана после отпремања. Правни основ за овај пренос је уговор о обради података компаније Backblaze, са стандардним уговорним клаузулама.",
       ],
     },
     {
@@ -285,6 +291,7 @@ const privacyPolicySr: LegalDocument = {
         "Сачувани одговори на захтеве апликације (чувају се да захтев који апликација понови после прекида везе не би био примењен двапут): садржај одговора 90 дана; после тога само белешка да је захтев обрађен, без садржаја, док налог постоји.",
         "Рачуни преузети са пореског портала: у кешу сервера 24 сата (трошак који сачувате чува се као и сваки други запис).",
         "Резервне копије: ноћне резервне копије базе (шифроване) чувају се 31 дан; копије направљене непосредно пре ажурирања до око месец дана (раније копије највише 15 дана, али најновија се чува док је ноћно чишћење не уклони, око 31 дан након што је направљена); недељне слике целог сервера, које садрже и ноћне копије, 4 недеље; после тога се бришу.",
+        "Шифрована копија ван наших просторија (Backblaze B2, Амстердам): закључана 30 дана, брише се најкасније 34 дана после отпремања.",
         "Извештаји о падовима: 90 дана, према правилима задржавања услуге Firebase Crashlytics.",
         "Статистика коришћења: чува се на нашем серверу; није одређен краћи рок за брисање, па може да се чува годинама. Не садржи идентификатор налога, па се не брише заједно са вашим налогом.",
       ],
@@ -340,7 +347,7 @@ const privacyPolicySr: LegalDocument = {
 
 const privacyPolicyEn: LegalDocument = {
   title: "Privacy Policy",
-  effective: "Effective: 4 December 2026",
+  effective: "Effective: [[PUBLICATION DATE: fill in before publishing]]",
   intro: [
     "Troškomir is a personal finance app for tracking expenses, incomes, loans, savings, budgets, trips and reminders.",
     `The data controller is ${DATA_CONTROLLER} (Serbia). For any privacy question, write to <a href="mailto:${PRIVACY_CONTACT_EMAIL}">${PRIVACY_CONTACT_EMAIL}</a>.`,
@@ -372,7 +379,8 @@ const privacyPolicyEn: LegalDocument = {
     {
       heading: "Where data is stored",
       body: [
-        "The server is in Serbia, on private infrastructure run by the controller rather than a commercial cloud. Traffic uses HTTPS. Backups, too, are kept only on equipment the controller runs himself; the nightly database backups are encrypted.",
+        "The server is in Serbia, on private infrastructure run by the controller rather than a commercial cloud. Traffic uses HTTPS. Backups are kept on equipment the controller runs himself; the nightly database backups are encrypted, and an encrypted copy of them is also kept off-site, as described below.",
+        "Off-site backup copy. In addition, an encrypted copy of the nightly database backups is stored with Backblaze (B2 Cloud Storage, EU Central region, Amsterdam, the Netherlands). Only files that are already encrypted are uploaded; Backblaze cannot read them. Each copy is locked against deletion for 30 days and is gone within 34 days of upload. The legal basis for this transfer is Backblaze's data processing agreement with standard contractual clauses.",
       ],
     },
     {
@@ -410,6 +418,7 @@ const privacyPolicyEn: LegalDocument = {
         "Saved responses to app requests (kept so that a request the app repeats after a lost connection is not applied twice): the response for 90 days; after that only a note that the request was handled, without its content, for as long as the account exists.",
         "Receipts fetched from a tax portal: in the server's cache for 24 hours (the expense you save is kept like any other record).",
         "Backups: nightly database backups (encrypted) for 31 days; copies made just before an update for up to about a month (earlier ones for at most 15 days, but the newest one is kept until the nightly clean-up removes it, about 31 days after it was made); and weekly images of the whole server, which also contain the nightly backups, for 4 weeks; after that they are deleted.",
+        "Off-site encrypted copy (Backblaze B2, Amsterdam): locked for 30 days, deleted within 34 days of upload.",
         "Crash reports: 90 days, under Firebase Crashlytics' retention rules.",
         "Usage statistics: kept on our server; no shorter deletion period has been set, so they can be kept for years. They contain no account ID, so they are not deleted together with your account.",
       ],
@@ -465,7 +474,7 @@ const privacyPolicyEn: LegalDocument = {
 
 const privacyPolicyRu: LegalDocument = {
   title: "Политика конфиденциальности",
-  effective: "Действует с: 4 декабря 2026 г.",
+  effective: "Действует с: [[ДАТА ПУБЛИКАЦИИ: заполнить перед публикацией]]",
   intro: [
     "Трошкомир — приложение для учёта личных финансов: расходов, доходов, займов, накоплений, бюджетов, поездок и напоминаний.",
     `Оператор данных — ${DATA_CONTROLLER_RU} (Сербия). По любым вопросам о конфиденциальности пишите на <a href="mailto:${PRIVACY_CONTACT_EMAIL}">${PRIVACY_CONTACT_EMAIL}</a>.`,
@@ -497,7 +506,8 @@ const privacyPolicyRu: LegalDocument = {
     {
       heading: "Где хранятся данные",
       body: [
-        "Сервер находится в Сербии, на частной инфраструктуре оператора, а не в коммерческом облаке. Трафик идёт по HTTPS. Резервные копии тоже хранятся только на оборудовании, которым оператор управляет сам; ночные резервные копии базы данных зашифрованы.",
+        "Сервер находится в Сербии, на частной инфраструктуре оператора, а не в коммерческом облаке. Трафик идёт по HTTPS. Резервные копии хранятся на оборудовании, которым оператор управляет сам; ночные резервные копии базы данных зашифрованы, а их зашифрованная копия хранится также за пределами нашей площадки, как описано ниже.",
+        "Резервная копия за пределами нашей площадки. Кроме того, зашифрованная копия ночных резервных копий базы данных хранится у компании Backblaze (сервис B2 Cloud Storage, регион EU Central, Амстердам, Нидерланды). Загружаются только уже зашифрованные файлы; Backblaze не может их прочитать. Каждая копия защищена от удаления на 30 дней и удаляется не позднее чем через 34 дня после загрузки. Правовое основание этой передачи — соглашение Backblaze об обработке данных со стандартными договорными положениями.",
       ],
     },
     {
@@ -535,6 +545,7 @@ const privacyPolicyRu: LegalDocument = {
         "Сохранённые ответы на запросы приложения (хранятся, чтобы запрос, повторённый приложением после обрыва связи, не был выполнен дважды): содержимое ответа — 90 дней; после этого только отметка о том, что запрос обработан, без содержимого, пока существует учётная запись.",
         "Чеки, полученные с налогового портала: в кэше сервера 24 часа (сохранённый вами расход хранится как любая другая запись).",
         "Резервные копии: ночные резервные копии базы данных (зашифрованные) хранятся 31 день; копии, сделанные непосредственно перед обновлением, — примерно до месяца (более ранние не более 15 дней, а самая новая хранится, пока её не удалит ночная очистка, примерно через 31 день после создания); еженедельные образы всего сервера, в которых есть и ночные копии, — 4 недели; после этого они удаляются.",
+        "Зашифрованная копия за пределами площадки (Backblaze B2, Амстердам): защищена от удаления 30 дней, удаляется не позднее чем через 34 дня после загрузки.",
         "Отчёты о сбоях: 90 дней, согласно правилам хранения Firebase Crashlytics.",
         "Статистика использования: хранится на нашем сервере; более короткий срок удаления не установлен, поэтому она может храниться годами. В ней нет идентификатора учётной записи, поэтому она не удаляется вместе с вашей учётной записью.",
       ],
