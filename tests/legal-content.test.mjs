@@ -325,23 +325,24 @@ test('the homepage summary no longer claims the data is never shared (V-PRIV-27)
 
 test('the policy names the off-site backup copy and no longer says backups stay at home', () => {
   // The nightly backup can also upload an encrypted copy to a Backblaze B2
-  // bucket. The policy has to say so before the first upload.
+  // bucket. The policy has to say so before the first upload, both where it
+  // says where data is stored and in the list of third-party services.
   const want = {
     '': {
       gone: 'И резервне копије се чувају само на опреми',
-      present: ['Backblaze (услуга B2 Cloud Storage, регион EU Central, Амстердам, Холандија)', 'нестаје најкасније 34 дана после отпремања', '(Backblaze B2, Амстердам): закључана 30 дана'],
+      present: ['Backblaze (услуга B2 Cloud Storage, регион EU Central, Амстердам, Холандија)', 'чува шифровану копију ноћних резервних копија базе ван наших просторија', 'нестаје најкасније 34 дана после отпремања', '(Backblaze B2, Амстердам): закључана 30 дана'],
     },
     'sr-Latn/': {
       gone: 'I rezervne kopije se čuvaju samo na opremi',
-      present: ['Backblaze (usluga B2 Cloud Storage, region EU Central, Amsterdam, Holandija)', 'nestaje najkasnije 34 dana posle otpremanja', '(Backblaze B2, Amsterdam): zaključana 30 dana'],
+      present: ['Backblaze (usluga B2 Cloud Storage, region EU Central, Amsterdam, Holandija)', 'čuva šifrovanu kopiju noćnih rezervnih kopija baze van naših prostorija', 'nestaje najkasnije 34 dana posle otpremanja', '(Backblaze B2, Amsterdam): zaključana 30 dana'],
     },
     'en/': {
       gone: 'Backups, too, are kept only on equipment',
-      present: ['Backblaze (B2 Cloud Storage, EU Central region, Amsterdam, the Netherlands)', 'gone within 34 days of upload', '(Backblaze B2, Amsterdam): locked for 30 days'],
+      present: ['Backblaze (B2 Cloud Storage, EU Central region, Amsterdam, the Netherlands)', 'keeps the encrypted off-site copy of the nightly database backups', 'gone within 34 days of upload', '(Backblaze B2, Amsterdam): locked for 30 days'],
     },
     'ru/': {
       gone: 'Резервные копии тоже хранятся только на оборудовании',
-      present: ['Backblaze (сервис B2 Cloud Storage, регион EU Central, Амстердам, Нидерланды)', 'не позднее чем через 34 дня после загрузки', '(Backblaze B2, Амстердам): защищена от удаления 30 дней'],
+      present: ['Backblaze (сервис B2 Cloud Storage, регион EU Central, Амстердам, Нидерланды)', 'хранит зашифрованную копию ночных резервных копий базы данных за пределами нашей площадки', 'не позднее чем через 34 дня после загрузки', '(Backblaze B2, Амстердам): защищена от удаления 30 дней'],
     },
   };
   for (const [prefix, {gone, present}] of Object.entries(want)) {
