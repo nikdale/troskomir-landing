@@ -135,6 +135,72 @@ test('the policy does not repeat claims that were found untrue', () => {
   }
 });
 
+test('the policy describes what the app and server do today, field by field', () => {
+  // Each pair: a phrase that must be gone, and the corrected statement that
+  // must be there, per locale. Checked against the backend and app versions 1.4.43,
+  // 1.4.47 and 1.4.48 in December 2026: what stays readable with Data
+  // Protection on, what the server fetches by itself, what push notifications
+  // carry, how long sessions and the other stores are kept, and what deletion
+  // leaves behind.
+  const claims = {
+    'en/': {
+      gone: ['Financial records you enter:', 'Copies of the e-mails we send,', 'Android 11 or newer, and iPhone', 'it does not contain your name or e-mail address', 'deleted at the latest 35 days after its last use', 'version 1.4.43 only saves that link', 'It is erased on logout', 'at the latest 60 days after the deletion', 'which the app sends to our server before you save'],
+      present: ['password in hashed form', 'backs up its apps to your Google or Apple account', 'in app version 1.4.43, this offline copy', 'the record of their delivery for 60 days', 'loyalty cards, currency pools, exchange rates', 'Record of security changes', 'except your public key', 'Record Payment', 'Adjust balance', 'receipts confirmed on the tax authority', 'receipt scanned without a connection syncs', 'Its records are deleted on logout', 'follows deleting your account', 'some reports also include the error', 'the identifier of the record it is about', 'before you turn notifications on', 'tries again by itself for up to 7 days', 'Android 11 or newer only', 'currency and date are sent to look up the exchange rate', 'notification inbox', 'Server logs', 'message history', 'normally within 60 days of the deletion', 'trip settlement entry', 'your former account ID'],
+    },
+    '': {
+      gone: ['Финансијски записи које уносите:', 'Копије е-порука које шаљемо,', 'Android 11 или новији, и iPhone', 'не садржи ваше име ни адресу е-поште', 'брише најкасније 35 дана после последњег коришћења', 'тај линк само чува уз трошак', 'Брише се при одјави', 'најкасније 60 дана после брисања', 'шаље нашем серверу пре чувања'],
+      present: ['лозинка у хешираном облику', 'прави резервну копију апликација на ваш Google или Apple налог', 'у верзији апликације 1.4.43 и ова офлајн копија', 'запис о њиховој испоруци 60 дана', 'лојалти картице, валутни базени, курсеви', 'Евиденција безбедносних измена', 'осим вашег јавног кључа', '„Евидентирај уплату“', '„Измени стање“', 'рачуни потврђени на страници пореске управе', 'рачун скениран без интернета', 'Њени записи се бришу при одјави', 'одјава која следи после брисања налога', 'неки извештаји садрже и сам текст грешке', 'идентификатор записа на који се односи', 'пре него што укључите обавештења', 'покушава поново до 7 дана', 'само Android 11 или новији', 'шаљу се и његова валута и датум', 'списку обавештења', 'Серверски дневници', 'историји порука', 'по правилу у року од 60 дана после брисања', 'ставку поравнања путовања', 'бивши идентификатор налога'],
+    },
+    'sr-Latn/': {
+      gone: ['Finansijski zapisi koje unosite:', 'Kopije e-poruka koje šaljemo,', 'Android 11 ili noviji, i iPhone', 'ne sadrži vaše ime ni adresu e-pošte', 'briše najkasnije 35 dana posle poslednjeg korišćenja', 'taj link samo čuva uz trošak', 'Briše se pri odjavi', 'najkasnije 60 dana posle brisanja', 'šalje našem serveru pre čuvanja'],
+      present: ['lozinka u heširanom obliku', 'pravi rezervnu kopiju aplikacija na vaš Google ili Apple nalog', 'u verziji aplikacije 1.4.43 i ova oflajn kopija', 'zapis o njihovoj isporuci 60 dana', 'lojalti kartice, valutni bazeni, kursevi', 'Evidencija bezbednosnih izmena', 'osim vašeg javnog ključa', '„Evidentiraj uplatu“', '„Izmeni stanje“', 'računi potvrđeni na stranici poreske uprave', 'račun skeniran bez interneta', 'Njeni zapisi se brišu pri odjavi', 'odjava koja sledi posle brisanja naloga', 'neki izveštaji sadrže i sam tekst greške', 'identifikator zapisa na koji se odnosi', 'pre nego što uključite obaveštenja', 'pokušava ponovo do 7 dana', 'samo Android 11 ili noviji', 'šalju se i njegova valuta i datum', 'spisku obaveštenja', 'Serverski dnevnici', 'istoriji poruka', 'po pravilu u roku od 60 dana posle brisanja', 'stavku poravnanja putovanja', 'bivši identifikator naloga'],
+    },
+    'ru/': {
+      gone: ['Финансовые записи, которые вы вводите:', 'Копии отправленных нами писем', 'Android 11 или новее, а также iPhone', 'ваше имя и адрес почты в него не входят', 'удаляется не позднее чем через 35 дней после последнего использования', 'только сохраняет эту ссылку', 'Она удаляется при выходе', 'не позднее чем через 60 дней после удаления', 'отправляет на наш сервер до сохранения'],
+      present: ['пароль в хешированном виде', 'делает резервную копию приложений в ваш аккаунт Google или Apple', 'в версии приложения 1.4.43 и эта офлайн-копия', 'запись об их доставке — 60 дней', 'карты лояльности, валютные пулы, курсы валют', 'Журнал изменений безопасности', 'кроме вашего открытого ключа', '«Записать платёж»', '«Изменить баланс»', 'чеки, подтверждённые на странице проверки', 'чек, отсканированный без интернета', 'Её записи удаляются при выходе', 'выход, который следует за удалением учётной записи', 'некоторые отчёты содержат и сам текст ошибки', 'идентификатор записи, к которой оно относится', 'до того, как вы включите уведомления', 'повторяет попытки до 7 дней', 'только Android 11 или новее', 'отправляются также его валюта и дата', 'Входящие уведомления', 'Серверные журналы', 'истории сообщений', 'как правило, в течение 60 дней после удаления', 'запись о расчёте по поездке', 'прежний идентификатор учётной записи'],
+    },
+  };
+  for (const [prefix, {gone, present}] of Object.entries(claims)) {
+    const body = text(page(`${prefix}privacy`));
+    for (const phrase of gone) {
+      assert.ok(!body.includes(phrase), `${prefix}privacy still says: ${phrase}`);
+    }
+    for (const phrase of present) {
+      assert.ok(body.includes(phrase), `${prefix}privacy is missing: ${phrase}`);
+    }
+  }
+});
+
+test('the homepage summary matches the policy on encryption, sharing and offline use', () => {
+  const claims = {
+    'en/': {
+      gone: ['Two exceptions', 'Every member sees the same data', 'all work fully offline', 'and the on-device AI can each be switched off', 'Android 11 or newer and iPhone', 'The expense itself is stored only after you review and save it'],
+      present: ['you save from then on', 'everything in group trips', 'one record at a time', 'editing or deleting most records needs a connection', 'sign up and accept', 'saved without a review screen'],
+    },
+    '': {
+      gone: ['Два изузетка', 'Сваки члан види исте податке', 'раде потпуно офлајн', 'увоз извода и локални AI', 'Android 11 или новији и iPhone', 'Сам трошак се чува тек када га прегледате'],
+      present: ['које сачувате од тада', 'све у групним путовањима', 'запис по запис', 'за измену или брисање већине записа потребна је веза', 'и прихвати позив', 'чува без екрана за преглед'],
+    },
+    'sr-Latn/': {
+      gone: ['Dva izuzetka', 'Svaki član vidi iste podatke', 'rade potpuno oflajn', 'uvoz izvoda i lokalni AI', 'Android 11 ili noviji i iPhone', 'Sam trošak se čuva tek kada ga pregledate'],
+      present: ['koje sačuvate od tada', 'sve u grupnim putovanjima', 'zapis po zapis', 'za izmenu ili brisanje većine zapisa potrebna je veza', 'i prihvati poziv', 'čuva bez ekrana za pregled'],
+    },
+    'ru/': {
+      gone: ['Два исключения', 'Каждый участник видит одни и те же данные', 'полностью работают офлайн', 'импорт выписки и локальный ИИ', 'Android 11 или новее и iPhone', 'Сам расход сохраняется только после вашей проверки'],
+      present: ['которые вы сохраните после этого', 'всё в групповых поездках', 'по одной записи', 'для изменения или удаления большинства записей нужна связь', 'примет приглашение', 'сохраняется без экрана проверки'],
+    },
+  };
+  for (const [prefix, {gone, present}] of Object.entries(claims)) {
+    const body = text(page(prefix));
+    for (const phrase of gone) {
+      assert.ok(!body.includes(phrase), `/${prefix} still says: ${phrase}`);
+    }
+    for (const phrase of present) {
+      assert.ok(body.includes(phrase), `/${prefix} is missing: ${phrase}`);
+    }
+  }
+});
+
 test('the policy states data-subject rights and the supervisory authority', () => {
   for (const prefix of LOCALE_PREFIXES) {
     const body = text(page(`${prefix}privacy`));
@@ -236,7 +302,7 @@ const PRIVACY_TRUTH = {
     analyticsToggle: 'Подешавања > Приватност података > Шаљи анонимну статистику коришћења',
     onByDefault: /Подразумевано укључено/,
     backups: /резервне копије базе \(шифроване\) чувају се 31 дан.*недељне слике целог сервера.*4 недеље/,
-    backupsAfterDeletion: /најкасније 60 дана после брисања/,
+    backupsAfterDeletion: /по правилу у року од 60 дана после брисања/,
     websitePassword: /на веб страници су потребни и код и лозинка налога/,
   },
   'sr-Latn/': {
@@ -244,7 +310,7 @@ const PRIVACY_TRUTH = {
     analyticsToggle: 'Podešavanja > Privatnost podataka > Šalji anonimnu statistiku korišćenja',
     onByDefault: /Podrazumevano uključeno/,
     backups: /rezervne kopije baze \(šifrovane\) čuvaju se 31 dan.*nedeljne slike celog servera.*4 nedelje/,
-    backupsAfterDeletion: /najkasnije 60 dana posle brisanja/,
+    backupsAfterDeletion: /po pravilu u roku od 60 dana posle brisanja/,
     websitePassword: /na veb stranici su potrebni i kod i lozinka naloga/,
   },
   'en/': {
@@ -252,7 +318,7 @@ const PRIVACY_TRUTH = {
     analyticsToggle: 'Settings > Data privacy > Send anonymous usage statistics',
     onByDefault: /On by default/,
     backups: /nightly database backups \(encrypted\) for 31 days.*weekly images of the whole server.*for 4 weeks/,
-    backupsAfterDeletion: /at the latest 60 days after the deletion/,
+    backupsAfterDeletion: /normally within 60 days of the deletion/,
     websitePassword: /on the website you need both the code and your account password/,
   },
   'ru/': {
@@ -260,7 +326,7 @@ const PRIVACY_TRUTH = {
     analyticsToggle: 'Настройки > Конфиденциальность данных > Отправлять анонимную статистику использования',
     onByDefault: /Включено по умолчанию/,
     backups: /ночные резервные копии базы данных \(зашифрованные\) хранятся 31 день.*еженедельные образы всего сервера.*4 недели/,
-    backupsAfterDeletion: /не позднее чем через 60 дней после удаления/,
+    backupsAfterDeletion: /как правило, в течение 60 дней после удаления/,
     websitePassword: /на сайте нужны и код, и пароль учётной записи/,
   },
 };
