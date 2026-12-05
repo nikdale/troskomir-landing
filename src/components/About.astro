@@ -8,10 +8,10 @@ import nikolaImg from '../assets/nikola.jpg';
 
 interface Props {
   lang?: Lang;
-  linkedinUrl?: string;
+  authorSiteUrl?: string;
 }
 
-const { lang = defaultLang, linkedinUrl = '#' } = Astro.props;
+const { lang = defaultLang, authorSiteUrl = '#' } = Astro.props;
 const t = useTranslations(lang);
 const bioTemplate = t('about.bio');
 const bio = bioTemplate.replaceAll('{age}', String(ageOn(new Date())));
@@ -57,12 +57,12 @@ const bio = bioTemplate.replaceAll('{age}', String(ageOn(new Date())));
     </script>
 
     <a
-      href={linkedinUrl}
+      href={authorSiteUrl}
       target="_blank"
       rel="noopener noreferrer"
       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-secondary hover:bg-secondary/70 transition-colors text-accent font-medium"
     >
-      {t('about.linkedin')}
+      {t('about.website')}
     </a>
   </div>
 

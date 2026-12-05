@@ -1,5 +1,5 @@
 // Single place to update external links once the real ones are known.
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/nikdale/'; // from troskomir-mobile settings_tab.dart
+export const AUTHOR_SITE_URL = 'https://nikdale.me'; // the author's own website
 export const TELEGRAM_URL = 'https://t.me/troskomir'; // from troskomir-mobile settings_tab.dart
 
 // Both stores are live. PUBLIC_* env vars override either value if set at
