@@ -259,7 +259,7 @@ test('no page loads a resource from another origin', () => {
   const attributes = /(?:src|href)\s*=\s*"(https?:\/\/[^"]+)"/g;
   const allowedAsLinks = [
     'https://t.me/',
-    'https://www.linkedin.com/',
+    'https://nikdale.me',
     'https://troskomir.stryna.com',
     'https://play.google.com/',
     'https://apps.apple.com/',
